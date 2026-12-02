@@ -1,0 +1,11 @@
+<Bindings>
+    <Binding name="HIGHROAD_OK" header="HIGHROAD" category="ADDONS">HighroadBinding("ok")</Binding>
+    <Binding name="HIGHROAD_PREV" category="ADDONS">HighroadBinding("prev")</Binding>
+    <Binding name="HIGHROAD_NEXT" category="ADDONS">HighroadBinding("next")</Binding>
+    <Binding name="HIGHROAD_NOW" category="ADDONS">HighroadBinding("now")</Binding>
+    <Binding name="HIGHROAD_TOGGLE" category="ADDONS">HighroadBinding("toggle")</Binding>
+    <Binding name="HIGHROAD_OPTIONS" category="ADDONS">HighroadBinding("options")</Binding>
+    <Binding name="HIGHROAD_MINI" category="ADDONS">HighroadBinding("mini")</Binding>
+    <Binding name="CLICK HighroadTarget1:LeftButton" category="ADDONS"/>
+    <Binding name="CLICK HighroadTarget2:LeftButton" category="ADDONS"/>
+</Bindings>

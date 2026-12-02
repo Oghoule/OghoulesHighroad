@@ -1,0 +1,64 @@
+## Interface: 16001
+## Title: Oghoule's Highroad
+## Notes: Alliance leveling guide for WoW Forever: quests, routes, flights, dungeons. English / French.
+## Notes-frFR: Guide de leveling Alliance pour WoW Forever : quetes, itineraires, vols, donjons. Francais / anglais.
+## Author: Oghoule
+## Version: 1.57
+## IconTexture: Interface\AddOns\OghoulesHighroad\Media\Highroad64
+## Category: Quests
+## X-License: GPL-3.0
+## SavedVariables: HighroadDropDB, HighroadBlockedLog
+## SavedVariablesPerCharacter: HighroadCharDB
+
+Data\Guides.lua
+Locale\Locale.lua
+Data\Data.lua
+Data\Est.lua
+Data\NpcNames.lua
+Data\DropsData.lua
+Core\Modules.lua
+Core\Drops.lua
+Data\Tips.lua
+Data\Lore.lua
+Data\ClassQuests.lua
+Data\ProfQuests.lua
+Data\Trainers.lua
+Data\Skipped.lua
+Data\ClassTrainers.lua
+Data\Services.lua
+Data\ObjSpawns.lua
+Data\MobZones.lua
+Data\Passages.lua
+Data\FarmSpots.lua
+Data\CavesData.lua
+Data\Legs.lua
+Data\ZoneGates.lua
+Core\Core.lua
+Core\Route.lua
+Core\Near.lua
+Core\Legs.lua
+Core\Estimate.lua
+Core\Style.lua
+UI\Skin.lua
+Core\Flow.lua
+UI\Window.lua
+Features\Comfort.lua
+Features\Special.lua
+UI\Arrow.lua
+UI\Targets.lua
+Features\Hearth.lua
+Features\Journal.lua
+Features\Chronicle.lua
+Features\LevelUp.lua
+Features\PvP.lua
+Features\Profs.lua
+Features\Quartermaster.lua
+Features\DungeonSheet.lua
+Features\Tutorial.lua
+Core\Group.lua
+UI\Team.lua
+UI\Choice.lua
+Core\Commands.lua
+Core\Events.lua
+Core\Perf.lua
+UI\Options.lua
