@@ -4,36 +4,61 @@ local D = {}
 ns.Data = D
 
 D.CHAIN = {
-    Human = { "elwynn" },
-    Dwarf = { "dunmorogh" },
-    Gnome = { "dunmorogh" },
-    NightElf = { "teldrassil" },
-    Skyborne = { "zephras" },   -- Skyborne cote Alliance (Flow.MyChain : race absente des chaines classiques)
+    Human = { "elwynn", "westfall", "redridge", "wetlands", "ashenvale", "duskwood", "ashenhaut", "wethaut", "hillsbrad", "stv", "desolace", "dustwallow", "arathi2", "badlands", "riverglades", "stv2", "tanaris", "feralas", "hinterlands", "searing", "tanaris2", "ungoro", "azshara", "felwood", "steppes", "wpl", "epl", "winterspring", "hyjal", "silithus" },
+    Dwarf = { "dunmorogh", "lochmodan", "redridge", "wetlands", "ashenvale", "duskwood", "ashenhaut", "wethaut", "hillsbrad", "stv", "desolace", "dustwallow", "arathi2", "badlands", "riverglades", "stv2", "tanaris", "feralas", "hinterlands", "searing", "tanaris2", "ungoro", "azshara", "felwood", "steppes", "wpl", "epl", "winterspring", "hyjal", "silithus" },
+    Gnome = { "dunmorogh", "lochmodan", "redridge", "wetlands", "ashenvale", "duskwood", "ashenhaut", "wethaut", "hillsbrad", "stv", "desolace", "dustwallow", "arathi2", "badlands", "riverglades", "stv2", "tanaris", "feralas", "hinterlands", "searing", "tanaris2", "ungoro", "azshara", "felwood", "steppes", "wpl", "epl", "winterspring", "hyjal", "silithus" },
+    NightElf = { "teldrassil", "darkshore", "redridge", "wetlands", "ashenvale", "duskwood", "ashenhaut", "wethaut", "hillsbrad", "stv", "desolace", "dustwallow", "arathi2", "badlands", "riverglades", "stv2", "tanaris", "feralas", "hinterlands", "searing", "tanaris2", "ungoro", "azshara", "felwood", "steppes", "wpl", "epl", "winterspring", "hyjal", "silithus" },
+    Skyborne = { "zephras", "westfall", "redridge", "wetlands", "ashenvale", "duskwood", "ashenhaut", "wethaut", "hillsbrad", "stv", "desolace", "dustwallow", "arathi2", "badlands", "riverglades", "stv2", "tanaris", "feralas", "hinterlands", "searing", "tanaris2", "ungoro", "azshara", "felwood", "steppes", "wpl", "epl", "winterspring", "hyjal", "silithus" },   -- Skyborne cote Alliance (Flow.MyChain : race absente des chaines classiques)
 }
 -- v1.52 : zones sautees par le parcours Bande de guerre (donjons imbriques), cle de guide -> true.
 -- A remplir avec le contenu du parcours (etude_donjons.md, outils) ; verifier qu'aucune quete d'une autre
 -- zone n'en depend (prerequis) avant d'en ajouter une.
-D.WARBAND_SKIP = {}
+D.WARBAND_SKIP = { ashenhaut = true, winterspring = true }
 -- v1.52 : duree d'un premier passage efficace (min, premier -> dernier monstre), pour l'estimation de l'etape
 -- « Donjon » (meme table que le simulateur audit/time.lua : BFD chronometre sur Forever, les autres d'apres les forums)
-D.DUNGEON_RUN = { rfc = 30, wc = 70, rol = 45, sfk = 50, bfd = 50, rfk = 55, sm_gy = 25, sm_lib = 35, dalaran = 50,
-    rfd = 60, sm_arm = 40, sm_cath = 45, uld = 75, mara_out = 60, mara_in = 50, zf = 65, st = 75, brd = 180, lbrs = 80,
-    scholo = 100, strat_live = 80, strat_ud = 80 }
+D.DUNGEON_RUN = { thanes = 40, dmines = 60, stocks = 45, bfd = 75, gnomer = 90, excav = 60, dalaran = 50, rfk = 55, sm_gy = 25, sm_lib = 35, sm_arm = 40, sm_cath = 45, rfd = 60, uld = 75, mara_out = 60, mara_in = 50, zf = 65, st = 75, brd = 180, lbrs = 80, scholo = 100, strat_live = 80, strat_ud = 80 }
 -- Notes ecrites a la main pour l'etape « Faire » des chaines de quetes (guide « chain ») : { fr, en }
 D.CHAINNOTES = {
     -- A Moon-Kissed Blade (paladin, Diplomatic Incident) : lieux confirmes par l'auteur le 2026-11-24
     [95036] = { "Trois donjons : Whitestone Oak Lumber dans Deadmines (Westfall), la gemme Kor dans Blackfathom Deeps (cote ouest d'Ashenvale) et Enchanted Silver Ingot dans Shadowfang Keep (Silverpine).",
                 "Three dungeons: Whitestone Oak Lumber in the Deadmines (Westfall), the Kor gem in Blackfathom Deeps (west coast of Ashenvale) and the Enchanted Silver Ingot in Shadowfang Keep (Silverpine)." },
 }
-D.MAXLVL = { elwynn = 11, dunmorogh = 12, teldrassil = 12, zephras = 12 }
+D.MAXLVL = { elwynn = 11, dunmorogh = 12, teldrassil = 12, zephras = 12, westfall = 17, lochmodan = 17, darkshore = 19, redridge = 21, wetlands = 24, ashenvale = 26, duskwood = 31, ashenhaut = 31, wethaut = 32, hillsbrad = 36, stv = 38, desolace = 40, dustwallow = 42, arathi2 = 43, badlands = 44, riverglades = 46, stv2 = 47, tanaris = 48, feralas = 49, hinterlands = 51, searing = 51, tanaris2 = 52, ungoro = 55, azshara = 56, felwood = 57, steppes = 58, wpl = 59, epl = 60, winterspring = 60, hyjal = 60, silithus = 60 }
 
 -- Donjons proposes (niveaux conseilles). name = francais, en = anglais si different (sinon « : » colle, DungeonName)
-D.DUNGEONS = {}
+D.DUNGEONS = {
+    { key = "thanes", name = "The Hall of Thanes", min = 10, max = 18 },
+    { key = "dmines", name = "Deadmines", min = 17, max = 24 },
+    { key = "stocks", name = "The Stockade", min = 22, max = 30 },
+    { key = "bfd", name = "Blackfathom Deeps", min = 23, max = 30 },
+    { key = "gnomer", name = "Gnomeregan", min = 26, max = 34 },
+    { key = "excav", name = "Excavation Site", min = 26, max = 33 },
+    { key = "rfk", name = "Razorfen Kraul", min = 25, max = 30 },
+    { key = "dalaran", name = "City of Dalaran", min = 30, max = 37 },
+    { key = "sm_gy", name = "Scarlet Monastery : Graveyard", min = 28, max = 34 },
+    { key = "sm_lib", name = "Scarlet Monastery : Library", min = 31, max = 37 },
+    { key = "sm_arm", name = "Scarlet Monastery : Armory", min = 34, max = 40 },
+    { key = "sm_cath", name = "Scarlet Monastery : Cathedral", min = 36, max = 42 },
+    { key = "rfd", name = "Razorfen Downs", min = 35, max = 42 },
+    { key = "uld", name = "Uldaman", min = 37, max = 45 },
+    { key = "zf", name = "Zul'Farrak", min = 43, max = 50 },
+    { key = "mara_out", name = "Maraudon : ailes orange et violette", en = "Maraudon: Orange and Purple Wings", min = 41, max = 48 },
+    { key = "mara_in", name = "Maraudon : intérieur", en = "Maraudon: Inner", min = 45, max = 52 },
+    { key = "st", name = "Sunken Temple", min = 47, max = 55 },
+    { key = "brd", name = "Blackrock Depths", min = 52, max = 60 },
+    { key = "dm_e", name = "Dire Maul : est", en = "Dire Maul: East", min = 54, max = 58 },
+    { key = "lbrs", name = "Lower Blackrock Spire", min = 55, max = 60 },
+    { key = "dm_w", name = "Dire Maul : ouest", en = "Dire Maul: West", min = 56, max = 60 },
+    { key = "ubrs", name = "Upper Blackrock Spire (groupe de 10)", en = "Upper Blackrock Spire (10-player group)", min = 58, max = 60 },
+    { key = "scholo", name = "Scholomance", min = 57, max = 60 },
+    { key = "strat_live", name = "Stratholme : côté écarlate", en = "Stratholme: Scarlet side", min = 57, max = 60 },
+    { key = "strat_ud", name = "Stratholme : côté mort-vivant", en = "Stratholme: Undead side", min = 58, max = 60 },
+}
 D.IS_DUNGEON = {}
 for _, d in ipairs(D.DUNGEONS) do D.IS_DUNGEON[d.key] = d end
 
-D.MINLVL = { elwynn = 1, dunmorogh = 1, teldrassil = 1, zephras = 1 }
-D.MAIN_ORDER = { "zephras", "elwynn", "dunmorogh", "teldrassil" }
+D.MINLVL = { elwynn = 1, dunmorogh = 1, teldrassil = 1, zephras = 1, westfall = 10, lochmodan = 11, darkshore = 11, redridge = 15, wetlands = 19, ashenvale = 21, duskwood = 23, ashenhaut = 26, wethaut = 26, hillsbrad = 28, stv = 31, desolace = 34, dustwallow = 35, arathi2 = 38, badlands = 39, riverglades = 40, stv2 = 42, tanaris = 43, feralas = 45, hinterlands = 46, searing = 47, tanaris2 = 48, ungoro = 48, azshara = 50, felwood = 51, steppes = 52, wpl = 53, epl = 54, winterspring = 55, hyjal = 56, silithus = 57 }
+D.MAIN_ORDER = { "zephras", "elwynn", "dunmorogh", "teldrassil", "westfall", "lochmodan", "darkshore", "redridge", "wetlands", "ashenvale", "duskwood", "ashenhaut", "wethaut", "hillsbrad", "stv", "desolace", "dustwallow", "arathi2", "badlands", "riverglades", "stv2", "tanaris", "feralas", "hinterlands", "searing", "tanaris2", "ungoro", "azshara", "felwood", "steppes", "wpl", "epl", "winterspring", "hyjal", "silithus" }
 
 D.KALIMDOR, D.EK = 1414, 1415
 -- Zones ajoutees par Forever : leur numero de carte est retrouve en jeu par leur nom (Core.lua, ResolveNewMaps).
@@ -62,9 +87,9 @@ D.TRANSPORTS = {
     { id = "boat_sw_aub", kind = "boat", from = { 1453, 21.8, 56.9 }, to = { 1439, 30.5, 40.9 }, dest = "Auberdine", where = "dockStormwind" },
     { id = "boat_men_hb", kind = "boat", from = { 1437, 4.5, 56.7 }, to = { 1424, 50.7, 70.4 }, dest = "Hillsbrad", where = "dockMenethil" },
     { id = "boat_hb_men", kind = "boat", from = { 1424, 50.7, 70.4 }, to = { 1437, 4.5, 56.7 }, dest = "Menethil Harbor", where = "dockSouthshore" },
-    -- Feralas : Feathermoon Stronghold (ile) <-> la cote
-    { id = "boat_fm_coast", kind = "boat", from = { 1444, 31.0, 39.5 }, to = { 1444, 43.1, 42.8 }, dest = "Forgotten Coast", where = "dockFeathermoon" },
-    { id = "boat_coast_fm", kind = "boat", from = { 1444, 43.1, 42.8 }, to = { 1444, 31.0, 39.5 }, dest = "Feathermoon Stronghold", where = "dockForgottenCoast" },
+    -- Feralas : Feathermoon Stronghold (ile, D.ISLANDS) <-> la cote ; courte traversee : cost plus bas que RIDE
+    { id = "boat_fm_coast", kind = "boat", cost = 1200, from = { 1444, 31.0, 39.5 }, to = { 1444, 43.1, 42.8 }, dest = "Forgotten Coast", where = "dockFeathermoon" },
+    { id = "boat_coast_fm", kind = "boat", cost = 1200, from = { 1444, 43.1, 42.8 }, to = { 1444, 31.0, 39.5 }, dest = "Feathermoon Stronghold", where = "dockForgottenCoast" },
     -- tram de Deeprun : entrees (SPF Data/Portals.lua, AreaTrigger 2173 / 2175), cadres de Data/Zones.lua ;
     -- cost = attente moyenne + trajet + marche dans le tunnel (~140 s a 7 m/s)
     { id = "tram_sw_if", kind = "tram", cost = 1000, from = { 1453, 69.6, 30.3 }, to = { 1455, 78.0, 51.4 }, dest = "Ironforge", where = "tramStormwind" },
@@ -78,6 +103,10 @@ D.TRANSPORTS = {
 
 -- Points de vol Horde (positions des maitres de vol : base Questie de Forever).
 -- key = morceau du nom affiche sur la carte de vol du jeu, pour reconnaitre les trajets appris.
+-- v1.58 : iles sans passage a pied (Route.lua, SpotZone) : { key, m, x, y, r } = centre et rayon en % de la carte ;
+-- reliees au reste seulement par leur bateau (D.TRANSPORTS). Aucune pour la Horde (Highroad : Feathermoon).
+D.ISLANDS = { { key = "isle_feathermoon", m = 1444, x = 29.5, y = 46.0, r = 6 } }
+
 -- Passages a pied entre zones (estimations ; l'addon apprend les vrais passages quand tu les traverses).
 -- m,x,y : position sur une des deux cartes ; z : les deux zones reliees ; cost : surcout (ascenseur, etc.)
 D.GATES = {

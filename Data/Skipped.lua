@@ -13,7 +13,6 @@ ns.Skipped = {
     { 85, 34.5, 84.2, 4294967373, 5, "Lost Necklace" },
     { 88, 34.7, 84.5, 4294967373, 6, "Princess Must Die!" },
     { 94, 65.2, 69.7, 4294967373, 20, "A Watchful Eye" },
-    { 109, 42.1, 65.9, 4294967373, 9, "Report to Gryan Stoutmantle" },
     { 1097, 41.7, 65.5, 4294967373, 9, "Elmore's Task" },
   },
 }

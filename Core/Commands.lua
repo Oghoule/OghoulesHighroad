@@ -349,8 +349,8 @@ end
 -- Premier lancement : courte presentation
 -- Quoi de neuf : les nouveautes depuis la derniere version que tu as vue (une fois par compte)
 local NEWS = {
-    { v = "1.58", fr = "Première version d'Oghoule's Highroad, le guide de l'Alliance de WoW Forever : même moteur que Warpath (flèche, GPS, vols, donjons, mode équipe), habillé de bleu et d'or. Guides de départ 1-12 : Elwynn Forest (humains), Dun Morogh (nains, gnomes), Teldrassil (elfes de la nuit) et Zephras Isle (Skyborne). Bateaux d'Auberdine et de Rut'theran, tram entre Stormwind et Ironforge.",
-      en = "First version of Oghoule's Highroad, the Alliance guide for WoW Forever: same engine as Warpath (arrow, GPS, flights, dungeons, team mode), dressed in blue and gold. Starting guides 1-12: Elwynn Forest (humans), Dun Morogh (dwarves, gnomes), Teldrassil (night elves) and Zephras Isle (Skyborne). Auberdine and Rut'theran boats, tram between Stormwind and Ironforge." },
+    { v = "1.59", fr = "Première version d'Oghoule's Highroad, le guide de l'Alliance de WoW Forever : même moteur que Warpath (flèche, GPS, vols, bateaux, tram, donjons, mode équipe), habillé de bleu et d'or. Guides écrits à la main de 1 à 60 pour toutes les races de l'Alliance (Skyborne compris), en deux parcours : Éclaireur (quêtes) et Avant-garde (donjons rentables sur le trajet, de The Hall of Thanes et les Deadmines jusqu'à Scholomance et Stratholme). Pas encore testé en jeu de bout en bout : signale tout souci avec /highroad bug.",
+      en = "First version of Oghoule's Highroad, the Alliance guide for WoW Forever: same engine as Warpath (arrow, GPS, flights, boats, tram, dungeons, team mode), dressed in blue and gold. Hand-written guides from 1 to 60 for every Alliance race (Skyborne included), in two routes: Scout (quests) and Vanguard (worthwhile dungeons on the way, from The Hall of Thanes and the Deadmines up to Scholomance and Stratholme). Not yet fully tested in game: report any problem with /highroad bug." },
 }
 local function vnum(v) local a, b = tostring(v or "0"):match("^(%d+)%.(%d+)"); return (tonumber(a) or 0) * 1000 + (tonumber(b) or 0) end
 
