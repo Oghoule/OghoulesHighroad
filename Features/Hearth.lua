@@ -277,7 +277,7 @@ do
         State.DB.hearth = { m = m, x = x, y = y, name = name, inn = best }
         cache.key = nil
     end
-    local ev = CreateFrame("Frame")
+    local ev = ns.EventFrame()
     pcall(ev.RegisterEvent, ev, "HEARTHSTONE_BOUND")
     pcall(ev.RegisterEvent, ev, "UNIT_SPELLCAST_SUCCEEDED")
     ev:RegisterEvent("PLAYER_ENTERING_WORLD")

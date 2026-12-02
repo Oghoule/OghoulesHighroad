@@ -146,9 +146,9 @@ function MapBar()
         local sc = big and 1 or 0.72
         if bar._sc ~= sc then bar._sc = sc; bar:SetScale(sc) end
     end
-    WorldMapFrame:HookScript("OnShow", scale)
+    WorldMapFrame:HookScript("OnShow", scale)   -- veille-ok : scale() teste State.asleep
     local acc = 0
-    WorldMapFrame:HookScript("OnUpdate", function(_, el) acc = acc + (el or 0); if acc < 0.2 then return end; acc = 0; scale() end)
+    WorldMapFrame:HookScript("OnUpdate", function(_, el) acc = acc + (el or 0); if acc < 0.2 then return end; acc = 0; scale() end)   -- veille-ok : idem
     scale()
     MAPBAR = bar
     return bar
@@ -682,7 +682,7 @@ function Skin.RefreshInner(forceWP)
         end
         -- texte complet (journal de debug et tests)
         Core.f.summary = (fl and (Core.T("takeFlight", fl.from.name, fl.to.name) .. "\n") or "")
-            .. (tr and (Core.T(tr.kind == "boat" and "takeBoat" or "takeZep", tr.dest, Core.T(tr.where)) .. "\n") or "")
+            .. (tr and (Core.T("take" .. Route.TrKey(tr), tr.dest, Core.T(tr.where)) .. "\n") or "")
             .. (st == "done" and (Core.CHECK .. " ") or st == "skip" and (Core.T("skipped") .. " ") or "")
             .. (Route.PREFIX[s.t] or "") .. (s.optional and (" " .. Core.T("optional")) or "") .. (s.woven and (" " .. Core.T("wovenTag")) or "")
             .. (s.quest and (" " .. Core.QName(s)) or "")
@@ -925,7 +925,7 @@ function Skin.RefreshInner(forceWP)
             local wh = Core.T(tr.where)
             legs[#legs + 1] = { name = wh:sub(1, 1):upper() .. wh:sub(2), mode = (#legs == 0) and Core.T("modeWalk") or Core.T("modeWalk"),
                                 m = tr.from[1], x = tr.from[2], y = tr.from[3] }
-            if #legs < 3 then legs[#legs + 1] = { name = tr.dest, mode = Core.T(tr.kind == "boat" and "modeBoat" or "modeZep") } end
+            if #legs < 3 then legs[#legs + 1] = { name = tr.dest, mode = Core.T("mode" .. Route.TrKey(tr)) } end
         end
         -- arrivee : l'objectif lui-meme apres un transport (pas un point de passage de ce continent-ci)
         local arr = tr and dest or g
@@ -956,7 +956,7 @@ function Skin.RefreshInner(forceWP)
             elseif sp and sp.kind == "zone" then nm, extra = sp.name ~= "" and sp.name or nm, Core.T("zoneCamp", sp.idx or 1, sp.n or 2)
             elseif sp and sp.kind == "enter" then extra = Core.T("caveEnter") elseif sp and sp.kind == "exit" then extra = Core.T("caveExit"):lower() end
             if fl then nm, extra = fl.from.name, Core.T("flight") .. " > " .. fl.to.name
-            elseif tr then nm, extra = Est.MAPNAME[tr.from[1]] or nm, Core.T(tr.kind == "boat" and "boat" or "zep") .. " > " .. tr.dest end
+            elseif tr then nm, extra = Est.MAPNAME[tr.from[1]] or nm, Core.T(Route.TrKey(tr):lower()) .. " > " .. tr.dest end
             if Core.f.destName then Core.f.destName:SetText(nm ~= "" and nm or (Est.MAPNAME[first.m] or "")) end
             local cx, cy = first.x, first.y
             if fl then cx, cy = fl.from.x, fl.from.y elseif tr then cx, cy = tr.from[2], tr.from[3] end
@@ -1077,7 +1077,7 @@ function Skin.RefreshInner(forceWP)
                 Route.SetWaypoint({ m = fl.from.m, x = fl.from.x, y = fl.from.y, quest = Core.T("flight") .. " -> " .. fl.to.name })
             elseif tr then
                 Route.SetWaypoint({ m = tr.from[1], x = tr.from[2], y = tr.from[3],
-                    quest = Core.T(tr.kind == "boat" and "boat" or "zep") .. " -> " .. tr.dest })
+                    quest = Core.T(Route.TrKey(tr):lower()) .. " -> " .. tr.dest })
             else
                 Route.SetWaypoint(g)
             end

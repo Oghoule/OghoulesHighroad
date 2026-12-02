@@ -21,8 +21,8 @@ ns.ClassQuests = {
         { 50, "Dispelling Evil", { 8418 }, 52 },
     },
     HUNTER = {
-        { 10, "Taming the Beast", { 6086, 6103, 94050, 94793 }, 10 },
         { 10, "Taming the Beast", { 94007 }, 10 },
+        { 10, "Training the Beast", { 6086, 6103, 94050, 94793 }, 10 },
         { 50, "The Hunter's Charm", { 8232 }, 52 },
     },
     ROGUE = {

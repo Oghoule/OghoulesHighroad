@@ -367,7 +367,7 @@ do
     end
     if WorldMapFrame then setupMap() elseif C_Timer then C_Timer.After(2, setupMap) end
 
-    local fr = CreateFrame("Frame")
+    local fr = ns.EventFrame()
     for _, e in ipairs({ "PLAYER_ENTERING_WORLD", "ZONE_CHANGED_NEW_AREA", "PLAYER_LEVEL_UP", "SKILL_LINES_CHANGED", "TRADE_SKILL_SHOW", "PLAYER_UPDATE_RESTING" }) do
         pcall(fr.RegisterEvent, fr, e)
     end

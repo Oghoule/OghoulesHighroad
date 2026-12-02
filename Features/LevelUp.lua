@@ -172,7 +172,7 @@ do
     local playedCb, playedMuted
     local function Unmute()
         if not playedMuted then return end
-        for _, cf in ipairs(playedMuted) do pcall(cf.RegisterEvent, cf, "TIME_PLAYED_MSG") end
+        for _, cf in ipairs(playedMuted) do pcall(cf.RegisterEvent, cf, "TIME_PLAYED_MSG") end   -- veille-ok : fenetres de chat du jeu
         playedMuted = nil
     end
     local function AskPlayed(cb)
@@ -461,7 +461,7 @@ do
         if C_Timer and C_Timer.After then C_Timer.After(1, close) else close() end
     end
 
-    local fr = CreateFrame("Frame")
+    local fr = ns.EventFrame()
     for _, e in ipairs({ "PLAYER_ENTERING_WORLD", "CHAT_MSG_COMBAT_XP_GAIN", "CHAT_MSG_SYSTEM", "QUEST_TURNED_IN",
                          "PLAYER_DEAD", "PLAYER_LEVEL_UP", "PLAYER_REGEN_ENABLED", "PLAYER_REGEN_DISABLED", "TIME_PLAYED_MSG" }) do pcall(fr.RegisterEvent, fr, e) end
     fr:SetScript("OnEvent", function(_, e, a1, a2)

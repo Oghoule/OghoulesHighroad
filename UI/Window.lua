@@ -409,7 +409,7 @@ function CreateUI()
         b:Show()
     end
     -- entree en combat : on le cache juste avant le verrouillage (il ne sert a rien en combat)
-    local hsEv = CreateFrame("Frame")
+    local hsEv = ns.EventFrame()
     hsEv:RegisterEvent("PLAYER_REGEN_DISABLED")
     hsEv:RegisterEvent("PLAYER_REGEN_ENABLED")
     hsEv:SetScript("OnEvent", function(_, e)

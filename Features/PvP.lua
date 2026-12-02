@@ -125,7 +125,7 @@ do
         if HighroadPvPRefresh then HighroadPvPRefresh() end
     end
 
-    local f = CreateFrame("Frame")
+    local f = ns.EventFrame()
     for _, e in ipairs({ "PLAYER_TARGET_CHANGED", "UPDATE_MOUSEOVER_UNIT", "PLAYER_FOCUS_CHANGED", "PLAYER_REGEN_DISABLED",
                          "PLAYER_REGEN_ENABLED", "PLAYER_PVP_KILLS_CHANGED", "PLAYER_DEAD" }) do pcall(f.RegisterEvent, f, e) end
     f:SetScript("OnEvent", function(_, e)

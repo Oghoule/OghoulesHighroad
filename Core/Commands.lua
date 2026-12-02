@@ -53,7 +53,7 @@ SlashCmdList["HIGHROAD"] = function(msg)
         -- v1.52 : parcours Bande de guerre (warband, donjons imbriques) / Eclaireur (scout, classique) ;
         -- sans argument : l'ecran de choix (UI/Choice.lua). Changer de parcours ne perd rien (tout est recalcule).
         local a = (arg or ""):lower()
-        local want = (a == "warband" or a == "bande") and "warband" or ((a == "scout" or a == "eclaireur" or a == "éclaireur") and "scout") or nil
+        local want = (a == "warband" or a == "bande" or a == "vanguard" or a == "avant-garde") and "warband" or ((a == "scout" or a == "eclaireur" or a == "éclaireur") and "scout") or nil
         if want then
             Choice.SetRoute(want)
         elseif a == "" then
@@ -349,8 +349,8 @@ end
 -- Premier lancement : courte presentation
 -- Quoi de neuf : les nouveautes depuis la derniere version que tu as vue (une fois par compte)
 local NEWS = {
-    { v = "1.57", fr = "Première version d'Oghoule's Highroad, le guide de l'Alliance de WoW Forever : même moteur que Warpath (flèche, GPS, vols, donjons, mode équipe), habillé de bleu et d'or.",
-      en = "First version of Oghoule's Highroad, the Alliance guide for WoW Forever: same engine as Warpath (arrow, GPS, flights, dungeons, team mode), dressed in blue and gold." },
+    { v = "1.58", fr = "Première version d'Oghoule's Highroad, le guide de l'Alliance de WoW Forever : même moteur que Warpath (flèche, GPS, vols, donjons, mode équipe), habillé de bleu et d'or. Guides de départ 1-12 : Elwynn Forest (humains), Dun Morogh (nains, gnomes), Teldrassil (elfes de la nuit) et Zephras Isle (Skyborne). Bateaux d'Auberdine et de Rut'theran, tram entre Stormwind et Ironforge.",
+      en = "First version of Oghoule's Highroad, the Alliance guide for WoW Forever: same engine as Warpath (arrow, GPS, flights, dungeons, team mode), dressed in blue and gold. Starting guides 1-12: Elwynn Forest (humans), Dun Morogh (dwarves, gnomes), Teldrassil (night elves) and Zephras Isle (Skyborne). Auberdine and Rut'theran boats, tram between Stormwind and Ironforge." },
 }
 local function vnum(v) local a, b = tostring(v or "0"):match("^(%d+)%.(%d+)"); return (tonumber(a) or 0) * 1000 + (tonumber(b) or 0) end
 

@@ -227,7 +227,7 @@ local function UpdateBanner()
 end
 
 local function Start()
-    if C_Timer and C_Timer.NewTicker then C_Timer.NewTicker(1, function() pcall(UpdateBanner); pcall(Group.Tick) end) end
+    ns.Ticker(1, function() pcall(UpdateBanner); pcall(Group.Tick) end)
 end
 
 -- v1.53 : ce que ce fichier offre aux autres (ns.Mod.Team)

@@ -20,7 +20,7 @@ local Group = ns.Mod.Group -- v1.53 : mode equipe
 ------------------------------------------------------------------
 -- Evenements
 ------------------------------------------------------------------
-ev = CreateFrame("Frame")
+ev = ns.EventFrame()
 ev:RegisterEvent("ADDON_LOADED")
 Events.errShown = false
 function Events.OnEvent(self, event, ...)
@@ -80,7 +80,8 @@ function Events.OnEvent(self, event, ...)
                 local n = Core.D.FACTION_NAME or {}
                 Core.say(Core.T("asleep", (Core.Lang and Core.Lang() == "en" and n.en or n.fr) or mine))
             end
-            self:UnregisterAllEvents()
+            -- tous les ecouteurs et minuteries des modules (PvP, LevelUp, Journal...), pas seulement celui-ci
+            ns.Sleep()
             return
         end
         if State.DB._new then
@@ -147,11 +148,11 @@ function Events.OnEvent(self, event, ...)
         for _, ev in ipairs({ "QUEST_DETAIL", "QUEST_PROGRESS", "QUEST_COMPLETE", "GOSSIP_SHOW", "QUEST_GREETING",
                               "PLAYER_XP_UPDATE", "TRAINER_SHOW", "PLAYER_REGEN_ENABLED" }) do self:RegisterEvent(ev) end
         ns.Comfort.TrackXP()
-        if C_Timer and C_Timer.NewTicker then C_Timer.NewTicker(1, function() pcall(ns.Comfort.UpdateInfo) end) end
+        ns.Ticker(1, function() pcall(ns.Comfort.UpdateInfo) end)
         self:RegisterEvent("GROUP_ROSTER_UPDATE")
         if C_ChatInfo and C_ChatInfo.RegisterAddonMessagePrefix then C_ChatInfo.RegisterAddonMessagePrefix(ns.COMM) end
-        if C_Timer and C_Timer.NewTicker then
-            C_Timer.NewTicker(900, function() if IsInGuild and IsInGuild() then ns.ShareDrops("GUILD") end end)
+        ns.Ticker(900, function() if IsInGuild and IsInGuild() then ns.ShareDrops("GUILD") end end)
+        if C_Timer and C_Timer.After then
             C_Timer.After(30, function() if IsInGuild and IsInGuild() then ns.ShareDrops("GUILD"); ns.SendVersion("GUILD", Core.VERSION) end end)
         end
         ns.Drops.Refresh(Core.logById, Est.EST)

@@ -188,7 +188,7 @@ local function BuildRouteStyle(pg)
     for k, r in ipairs({ "warband", "scout" }) do
         local c = CreateFrame("Button", nil, pg); c:SetSize(CWH, 40)
         c:SetPoint("TOPLEFT", (k - 1) * (CWH + 12), -44)
-        local cb = Tex(c, { 0.16, 0.06, 0.05 }, 1, "BACKGROUND"); cb:SetAllPoints()
+        local cb = Tex(c, { 0.06, 0.09, 0.18 }, 1, "BACKGROUND"); cb:SetAllPoints()
         -- v1.52 (demande de l'auteur) : images de l'ecran de choix (Media/Choix*, a lui, hors Git), recadrees sur la
         -- bande des yeux, placee a droite ; version « Fx » en fondu au survol ; fondu sombre a gauche sous le texte.
         -- Seulement avec /highroad art (HighroadDropDB._artPerso) ; sinon la carte reste unie.
@@ -201,7 +201,7 @@ local function BuildRouteStyle(pg)
             local sh = c:CreateTexture(nil, "BACKGROUND", nil, 3)
             sh:SetPoint("TOPLEFT"); sh:SetPoint("BOTTOMLEFT"); sh:SetWidth(math.floor(CWH * 0.62))
             sh:SetColorTexture(1, 1, 1, 1)
-            local d0, d1 = { 0.06, 0.03, 0.02, 0.92 }, { 0.06, 0.03, 0.02, 0 }
+            local d0, d1 = { 0.02, 0.03, 0.07, 0.92 }, { 0.02, 0.03, 0.07, 0 }
             if CreateColor and sh.SetGradient then
                 pcall(sh.SetGradient, sh, "HORIZONTAL", CreateColor(d0[1], d0[2], d0[3], d0[4]), CreateColor(d1[1], d1[2], d1[3], d1[4]))
             elseif sh.SetGradientAlpha then

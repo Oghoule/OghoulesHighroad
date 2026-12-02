@@ -48,7 +48,7 @@ ns.Trace = function(name)
 end
 -- Diagnostic : toute action bloquee par le jeu est notee des le chargement et affichee une fois connecte
 do
-    local blocked, fr = {}, CreateFrame("Frame")
+    local blocked, fr = {}, ns.EventFrame()
     fr:RegisterEvent("ADDON_ACTION_BLOCKED"); fr:RegisterEvent("ADDON_ACTION_FORBIDDEN"); fr:RegisterEvent("PLAYER_ENTERING_WORLD")
     local function flush()
         if #blocked == 0 or not DEFAULT_CHAT_FRAME then return end
@@ -139,7 +139,7 @@ CHAIN, MAXLVL, DUNGEONS, IS_DUNGEON = Core.D.CHAIN, Core.D.MAXLVL, Core.D.DUNGEO
 IS_DUNGEON_SET = IS_DUNGEON
 
 ICON = ns.MEDIA .. "Highroad64"
-VERSION = "1.57"
+VERSION = "1.58"
 MINLVL, MAIN_ORDER = Core.D.MINLVL, Core.D.MAIN_ORDER
 -- v1.41 (audit) : coche de l'addon (case cochee doree, comme les objectifs) au lieu de la coche verte du jeu
 CHECK = "|T" .. ns.MEDIA .. "BoxDone:12:12|t"

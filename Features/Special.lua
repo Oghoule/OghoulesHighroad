@@ -110,6 +110,4 @@ function Special.Check()
     end
 end
 
-if not HIGHROAD_TEST and C_Timer and C_Timer.NewTicker then
-    C_Timer.NewTicker(20, function() pcall(Special.Check) end)
-end
+if not HIGHROAD_TEST then ns.Ticker(20, function() pcall(Special.Check) end) end
