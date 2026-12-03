@@ -133,6 +133,11 @@ D.FACTION_NAME = { fr = "l'Alliance", en = "the Alliance" }   -- message de veil
 D.SKY_BIT = 2 ^ 32                  -- bit de race des Skyborne Alliance dans Questie
 -- villes fermees : on y entre par la porte (Near.CityGatePoint), pas de porte entre zones (Legs.lua)
 D.WALLED = { [1453] = true, [1455] = true, [1457] = true }                       -- Stormwind, Ironforge, Darnassus
+-- v1.62 : point a atteindre avant une porte entre zones (Legs.GatePoint), du cote de sa carte : bas d'une montee...
+-- Cle = "zone a-zone b" (plus petit numero d'abord). Releve en jeu par l'auteur.
+D.GATE_VIA = {
+    ["1412-1443"] = { { 1412, 40.1, 17.6 } },   -- Mulgore -> Desolace : bas de la montee du Skywatcher Plateau
+}
 D.QM_CITIES = { [1453] = "Stormwind", [1455] = "Ironforge", [1457] = "Darnassus" } -- capitales de l'Intendance
 D.ZEP_CAPITALS = { [1453] = true, [1455] = true }   -- quetes speciales proposees a Stormwind et Ironforge
 

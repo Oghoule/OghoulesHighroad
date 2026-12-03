@@ -1,6 +1,6 @@
 Oghoule's Highroad - guide de leveling Alliance 1-60 pour WoW Forever
 ==================================================================
-Version 1.61. Races de l'Alliance. Guides ecrits a la main de 1 a 60, optimises pour
+Version 1.62. Races de l'Alliance. Guides ecrits a la main de 1 a 60, optimises pour
 l'XP par heure, avec arrets en ville aux changements de zone.
 
 Installation
