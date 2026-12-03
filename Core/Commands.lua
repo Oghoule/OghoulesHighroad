@@ -52,6 +52,7 @@ SlashCmdList["HIGHROAD"] = function(msg)
     elseif cmd == "parcours" or cmd == "path" then
         -- v1.52 : parcours Bande de guerre (warband, donjons imbriques) / Eclaireur (scout, classique) ;
         -- sans argument : l'ecran de choix (UI/Choice.lua). Changer de parcours ne perd rien (tout est recalcule).
+        -- vanguard / avant-garde : nom du parcours dans Highroad (version Alliance), accepte des deux cotes
         local a = (arg or ""):lower()
         local want = (a == "warband" or a == "bande" or a == "vanguard" or a == "avant-garde") and "warband" or ((a == "scout" or a == "eclaireur" or a == "éclaireur") and "scout") or nil
         if want then
@@ -186,7 +187,7 @@ SlashCmdList["HIGHROAD"] = function(msg)
         local zone = State.G and Core.Title(State.G):gsub("%s*%b()", ""):gsub("%s+%d+%-%d+$", "") or "?"
         Core.say(Core.T("dgxHead", Core.VERSION, zone, State.current or 0, State.steps and #State.steps or 0))
         local c = Near.CaveDiag and Near.CaveDiag() or {}
-        Core.say("|cffcdbb8e" .. Core.T("dgxCave") .. "|r")
+        Core.say("|cffd4b46a" .. Core.T("dgxCave") .. "|r")
         Core.say("   " .. Core.T("dgxWhere", c.indoors and ("|cff9cc7a8" .. Core.T("diagIn") .. "|r") or Core.T("diagOut")))
         Core.say("   " .. Core.T("dgxCaveStep", yn(c.cave)))
         if c.cave then
@@ -203,7 +204,7 @@ SlashCmdList["HIGHROAD"] = function(msg)
         Core.say(Core.T("dgxPos", Est.MAPNAME[pm] or tostring(pm), px and string.format("%.1f, %.1f", px, py) or "?"))
         local spec = Est.MySpec and Est.MySpec()
         Core.say(Core.T("dgxSpec", tostring(spec or "?"), math.floor((Est.KillTime()) + 0.5)))
-        Core.say("|cff8c7f62" .. Core.T("dgxMore") .. "|r")
+        Core.say("|cff6f7f9e" .. Core.T("dgxMore") .. "|r")
     elseif cmd == "diag" then
         -- version complete (/highroad diag plus) : API du jeu, talents, donnees
         -- ce que le jeu fournit a l'addon (pour verifier ce qui marche sur Forever)
@@ -249,7 +250,7 @@ SlashCmdList["HIGHROAD"] = function(msg)
         if n and list[n] and list[n].q and not list[n].done then Flow.AskChain(list[n].q, true); return end
         if #list == 0 then Core.say(Core.T("classNone")); return end
         for k, c in ipairs(list) do
-            Core.say(string.format("  %d. %s%s (%s)|r%s", k, (c.done or c.alt) and "|cff8c7f62" or "|cffcdbb8e", c.label or c.name, c.lvl2 > c.lvl and (c.lvl .. "-" .. c.lvl2) or tostring(c.lvl), c.done and (" - " .. Core.T("classDone")) or c.alt and (" - " .. Core.T("classAlt")) or ""))
+            Core.say(string.format("  %d. %s%s (%s)|r%s", k, (c.done or c.alt) and "|cff6f7f9e" or "|cffd4b46a", c.label or c.name, c.lvl2 > c.lvl and (c.lvl .. "-" .. c.lvl2) or tostring(c.lvl), c.done and (" - " .. Core.T("classDone")) or c.alt and (" - " .. Core.T("classAlt")) or ""))
         end
     elseif cmd == "tisser" or cmd == "weave" then
         -- v1.47 : /highroad tisser <id> integre une chaine de classe au guide ; « off » les retire toutes
@@ -349,6 +350,8 @@ end
 -- Premier lancement : courte presentation
 -- Quoi de neuf : les nouveautes depuis la derniere version que tu as vue (une fois par compte)
 local NEWS = {
+    { v = "1.60", fr = "Couleurs : les textes du guide (chat, fiche de l'étape, aide, listes) sont maintenant en or et gris-bleu ; il restait du beige de la Horde un peu partout. Skyborne : sur Zephras Isle, la flèche montre le navire du ciel pour Dalaran (The Magical City of Dalaran). Quêtes facultatives : une quête plus loin qui demande un niveau que tu n'as pas encore ne fait plus disparaître les étapes facultatives juste avant elle (ex. Burning Steppes : Dragonkin Menace). Une quête rendue « en passant » ou une remise facultative déjà faite ne fait plus sauter le guide loin devant.",
+      en = "Colors: the guide's texts (chat, step card, help, lists) are now gold and grey-blue; some Horde beige was left here and there. Skyborne: on Zephras Isle, the arrow points to the skyship to Dalaran (The Magical City of Dalaran). Optional quests: a quest further on that needs a level you don't have yet no longer hides the optional steps just before it (e.g. Burning Steppes: Dragonkin Menace). A quest turned in \"on the way\" or an optional turn-in already done no longer makes the guide jump far ahead." },
     { v = "1.59", fr = "Première version d'Oghoule's Highroad, le guide de l'Alliance de WoW Forever : même moteur que Warpath (flèche, GPS, vols, bateaux, tram, donjons, mode équipe), habillé de bleu et d'or. Guides écrits à la main de 1 à 60 pour toutes les races de l'Alliance (Skyborne compris), en deux parcours : Éclaireur (quêtes) et Avant-garde (donjons rentables sur le trajet, de The Hall of Thanes et les Deadmines jusqu'à Scholomance et Stratholme). Pas encore testé en jeu de bout en bout : signale tout souci avec /highroad bug.",
       en = "First version of Oghoule's Highroad, the Alliance guide for WoW Forever: same engine as Warpath (arrow, GPS, flights, boats, tram, dungeons, team mode), dressed in blue and gold. Hand-written guides from 1 to 60 for every Alliance race (Skyborne included), in two routes: Scout (quests) and Vanguard (worthwhile dungeons on the way, from The Hall of Thanes and the Deadmines up to Scholomance and Stratholme). Not yet fully tested in game: report any problem with /highroad bug." },
 }
@@ -362,13 +365,13 @@ function ShowNews(all)
         if all or vnum(e.v) > seen then
             if n < cap then
                 n = n + 1
-                lines[#lines + 1] = "|cffd6b866" .. e.v .. "|r  " .. ((Core.Lang and Core.Lang() == "en") and e.en or e.fr)
+                lines[#lines + 1] = "|cffe6c46b" .. e.v .. "|r  " .. ((Core.Lang and Core.Lang() == "en") and e.en or e.fr)
             else more = more + 1 end
         end
     end
     if HighroadDropDB then HighroadDropDB._seenVer = Core.VERSION end
     if n == 0 then return false end
-    if more > 0 and not all then lines[#lines + 1] = "|cff8c7f62" .. Core.T("newsMore", more) .. "|r" end
+    if more > 0 and not all then lines[#lines + 1] = "|cff6f7f9e" .. Core.T("newsMore", more) .. "|r" end
     StaticPopupDialogs["HIGHROAD_NEWS"] = { text = "%s", button1 = Core.T("newsOk"), timeout = 0, whileDead = true, hideOnEscape = true }
     -- v1.41 (audit) : apres une mise a jour, un bandeau discret (10 s) plutot qu'une fenetre ; clic = le detail.
     -- /highroad news ouvre toujours la fenetre complete.

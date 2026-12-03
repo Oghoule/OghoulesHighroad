@@ -25,7 +25,7 @@ local function AddTeamLines(tip, s)
     local lines = s and Group.MarkLines and Group.MarkLines(s)
     if not lines then return false end
     tip:AddLine(Core.T("teamMarksHead"), 0.84, 0.72, 0.40)
-    for _, l in ipairs(lines) do tip:AddLine(l.gem .. "  " .. l.name .. "  |cffa89a7a" .. l.text .. "|r", 1, 1, 1, true) end
+    for _, l in ipairs(lines) do tip:AddLine(l.gem .. "  " .. l.name .. "  |cff8f9bb3" .. l.text .. "|r", 1, 1, 1, true) end
     return true
 end
 -- v1.50 : noms propres a ce fichier (sortis de DECL, Core.lua)
@@ -455,7 +455,7 @@ function CreateUI()
         for _, i in ipairs(self.list or {}) do
             local miss = {}
             for _, q in ipairs(Core.blockedBy[i] or {}) do miss[#miss + 1] = (Est.EST[q] and Est.EST[q].n) or tostring(q) end
-            Skin.Tip():AddLine((Core.QName(State.steps[i]) or "?") .. "  |cff8c7f62(" .. table.concat(miss, ", ") .. ")|r", 0.84, 0.60, 0.40)
+            Skin.Tip():AddLine((Core.QName(State.steps[i]) or "?") .. "  |cff6f7f9e(" .. table.concat(miss, ", ") .. ")|r", 0.84, 0.60, 0.40)
         end
         Skin.Tip():AddLine(Core.T("lockTip"), 0.66, 0.60, 0.48, true)
         Skin.Tip():Show()
@@ -641,7 +641,7 @@ function CreateUI()
         if Core.f.helpOver:IsShown() then Core.f.helpOver:Hide(); return end
         Core.f.helpOver.head:SetText(Skin.Caps(Core.T("helpHead")))
         local L = {}
-        for k = 1, 10 do L[#L + 1] = "|cffccba8f" .. Core.T("helpK" .. k) .. "|r  " .. Core.T("helpV" .. k) end
+        for k = 1, 10 do L[#L + 1] = "|cffd4b46a" .. Core.T("helpK" .. k) .. "|r  " .. Core.T("helpV" .. k) end
         Core.f.helpOver.fs:SetText(table.concat(L, "\n"))
         Core.f.helpOver.opts:SetLabel(Skin.Caps(Core.T("helpOpts")))
         Core.f.helpOver:Show()
@@ -795,7 +795,7 @@ function Window.UpdateMini()
         if k > 8 then break end
         local r = miniRow(mf, k)
         r:ClearAllPoints(); r:SetPoint("TOPLEFT", mf, "TOPLEFT", MINI_PAD, y)
-        r.name:SetText(l.verb and ("|cffd6b866" .. l.verb .. "|r  " .. l.text) or l.text)
+        r.name:SetText(l.verb and ("|cffe6c46b" .. l.verb .. "|r  " .. l.text) or l.text)
         r.count:SetText(l.count or "")
         local c = l.done and Skin.COL.dim or Skin.COL.white
         if r.name.SetTextColor then r.name:SetTextColor(c[1], c[2], c[3]) end
@@ -865,7 +865,7 @@ ns.E = {
     DungeonIdeal = function(k) return Flow.DungeonIdeal and Flow.DungeonIdeal(k) end,   -- v1.47 : n'est plus dans _G (DECL)
     DungeonSheetOpen = function(k) return DungeonSheet.DungeonSheetOpen and DungeonSheet.DungeonSheetOpen(k) end,
     DungeonBadge = function(k) if DungeonSheet.DungeonBadge then return DungeonSheet.DungeonBadge(k) end; return 0, 0 end,
-    Kit = { COL = Skin.COL, FONT = Skin.FONT, DISPLAY = Skin.DISPLAY, Caps = Skin.Caps, Upper = Core.Upper, Spaced = Skin.Spaced, FS = Skin.FS, Tex = Skin.Tex,
+    Kit = { COL = Skin.COL, THEME = Skin.THEME, FONT = Skin.FONT, DISPLAY = Skin.DISPLAY, Caps = Skin.Caps, Upper = Core.Upper, Spaced = Skin.Spaced, FS = Skin.FS, Tex = Skin.Tex,
             Diamond = Skin.Diamond, Divider = Skin.Divider, TitledRule = Skin.TitledRule, FlatButton = Skin.FlatButton,
             Border = Skin.Border, SectionHead = Skin.SectionHead, Chip = Skin.Chip, DiamondCheck = Skin.DiamondCheck,
             HeadButton = Skin.HeadButton, ScaleGrip = Skin.ScaleGrip, GoldFrame = Skin.GoldFrame },

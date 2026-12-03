@@ -490,7 +490,7 @@ Flow.AskChain = function(q, withSelf, kind)
         for _, c in ipairs(ClassQuestList()) do if c.q == q then label = c.label or c.name; break end end
     end
     local function round(n) n = n or 0; if n >= 1000 then n = math.floor(n / 100 + 0.5) * 100 end; return Est.FormatNum(n) end
-    local G, S, F = "|cffcdbb8e", "|cffb5aa98", "|cff8c7f62"   -- or, doux, discret (HEX de Skin.lua)
+    local G, S, F = "|cffd4b46a", "|cffa9b6cc", "|cff6f7f9e"   -- or, doux, discret (HEX de Skin.lua)
     local lines = {}
     local function add(s) lines[#lines + 1] = s end
     add(G .. Core.Upper(withSelf and label or Core.T("chainUnlock", e.n)) .. "|r")
@@ -877,7 +877,7 @@ function ListDungeons()
     local LBL = { yes = Core.T("ansYes"), no = Core.T("ansNo"), later = Core.T("ansLater") }
     for _, d in ipairs(Core.DUNGEONS) do
         local ok = lvl >= d.min and lvl <= d.max
-        Core.say(string.format("  %s%s - %s (%d-%d)%s%s|r", ok and "|cff9cc7a8" or "|cff8c7f62", d.key, DungeonName(d), d.min, d.max,
+        Core.say(string.format("  %s%s - %s (%d-%d)%s%s|r", ok and "|cff9cc7a8" or "|cff6f7f9e", d.key, DungeonName(d), d.min, d.max,
             ok and Core.T("yourLevel") or "", State.DB.dAnswer[d.key] and (" [" .. LBL[State.DB.dAnswer[d.key]] .. "]") or "")
             .. (function() local l, t = DungeonLeft(d.key); return t > 0 and Core.T("dQuests", t - l, t) or "" end)()
             .. (function() local n, now, need = Flow.DungeonReq(d.key); return (ok and need > 0) and Core.T("dReqList", need) or "" end)())
@@ -1101,8 +1101,8 @@ local function QProg(q)
             for _, o in ipairs(objs) do have = have + (o.numFulfilled or 0); need = need + (o.numRequired or 0) end
         end
     end
-    if need > 0 then return "|cffd6b866" .. have .. "/" .. need .. "|r" end
-    return "|cffd6b866…|r"
+    if need > 0 then return "|cffe6c46b" .. have .. "/" .. need .. "|r" end
+    return "|cffe6c46b…|r"
 end
 function DungeonLogList()
     local out, seen = {}, {}

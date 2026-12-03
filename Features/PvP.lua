@@ -1,5 +1,6 @@
 -- Oghoule's Highroad : moteur (PvP.lua) - trophees de guerre : X rouges sur la carte la ou tu as tue un joueur
--- de l'Alliance, tetes de mort grises la ou l'Alliance t'a tue. Fiche au survol / au clic. Bouton sur la carte.
+-- du camp adverse, tetes de mort grises la ou il t'a tue. Fiche au survol / au clic. Bouton sur la carte.
+-- Textes du camp : Locale.lua (pvp*, et ns.LANG_CAMP pour Highroad).
 -- Midnight : pas de journal de combat pour les addons, et certaines infos sont masquees en combat. Donc :
 --   - la victoire est detectee par le compteur de victoires honorables (PLAYER_PVP_KILLS_CHANGED) ;
 --   - l'ennemi (niveau, classe, race, nom) est memorise quand tu le cibles ou le survoles ;
@@ -146,7 +147,7 @@ do
             return L("difficulté inconnue", "unknown difficulty")
         end
         if e.hp > 60 then return L("|cff9cc7a8facile|r", "|cff9cc7a8easy|r") end
-        if e.hp >= 20 then return L("|cffd6b866serré|r", "|cffd6b866close|r") end
+        if e.hp >= 20 then return L("|cffe6c46bserré|r", "|cffe6c46bclose|r") end
         return L("|cffc24a3ede justesse|r", "|cffc24a3ebarely|r")
     end
     local function who(e)
@@ -159,7 +160,7 @@ do
     local function tooltip(owner, list, death)
         Skin.Tip():SetOwner(owner, "ANCHOR_RIGHT")
         local hc = death and Skin.COL.soft or { 0.76, 0.29, 0.24 }
-        Skin.Tip():AddLine(Skin.Caps(death and L("Tué par la Horde", "Killed by the Horde") or L("Victoire sur la Horde", "Victory over the Horde")), hc[1], hc[2], hc[3])
+        Skin.Tip():AddLine(Skin.Caps(Core.T(death and "pvpKilledBy" or "pvpVictory")), hc[1], hc[2], hc[3])
         if #list > 1 then Skin.Tip():AddLine(string.format(death and L("%d morts ici", "%d deaths here") or L("%d victoires ici", "%d victories here"), #list), Skin.COL.accent[1], Skin.COL.accent[2], Skin.COL.accent[3]) end
         for i = #list, math.max(1, #list - 3), -1 do
             local e = list[i]
@@ -264,7 +265,7 @@ do
         cb_sync()
         cb:SetScript("OnEnter", function(self)
             Skin.Tip():SetOwner(self, "ANCHOR_RIGHT")
-            Skin.Tip():AddLine(L("X rouges : tes victoires sur la Horde. Têtes grises : là où la Horde t'a tué.", "Red X: your victories over the Horde. Grey skulls: where the Alliance killed you."), Skin.COL.white[1], Skin.COL.white[2], Skin.COL.white[3], true)
+            Skin.Tip():AddLine(Core.T("pvpLegend"),Skin.COL.white[1], Skin.COL.white[2], Skin.COL.white[3], true)
             Skin.Tip():Show()
         end)
         cb:SetScript("OnLeave", function() Skin.Tip():Hide() end)
@@ -295,7 +296,7 @@ do
         elseif arg == "clear" then
             State.DB.pvp = nil; HighroadPvPRefresh(true); Core.say(L("Victoires et morts PvP effacées.", "PvP victories and deaths cleared."))
         else
-            Core.say(string.format(L("Trophées de guerre : %d victoire(s), %d mort(s) face à la Horde.", "War Trophies: %d victory(ies), %d death(s) against the Horde."), #p.k, #p.d))
+            Core.say(Core.T("pvpTrophies", #p.k, #p.d))
             for i = #p.k, math.max(1, #p.k - 4), -1 do local e = p.k[i]; Core.say("  " .. e.when .. " - " .. (e.z or "") .. " : " .. who(e) .. ", " .. diff(e)) end
             Core.say(L("/highroad pvp photo on|off, /highroad pvp test, /highroad pvp clear", "/highroad pvp shot on|off, /highroad pvp test, /highroad pvp clear"))
         end

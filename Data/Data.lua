@@ -94,6 +94,10 @@ D.TRANSPORTS = {
     -- cost = attente moyenne + trajet + marche dans le tunnel (~140 s a 7 m/s)
     { id = "tram_sw_if", kind = "tram", cost = 1000, from = { 1453, 69.6, 30.3 }, to = { 1455, 78.0, 51.4 }, dest = "Ironforge", where = "tramStormwind" },
     { id = "tram_if_sw", kind = "tram", cost = 1000, from = { 1455, 78.0, 51.4 }, to = { 1453, 69.6, 30.3 }, dest = "Stormwind", where = "tramIronforge" },
+    -- navire du ciel Zephras Isle <-> Alterac (Forever, Skyborne ; SPF trajet 11398, quais 20 et 21 ; cadre de l'ile :
+    -- SPF Data/Taxi.lua › Landmasses), 2026-12-02
+    { id = "sky_zeph_dal", kind = "sky", from = { -16593, 65.8, 83.8 }, to = { 1416, 12.8, 51.2 }, dest = "Dalaran", where = "skyZephras" },
+    { id = "sky_dal_zeph", kind = "sky", from = { 1416, 12.8, 51.2 }, to = { -16593, 65.8, 83.8 }, dest = "Zephras Isle", where = "skyAlterac" },
     -- neutres (comme Warpath)
     { id = "boat_rat_bb", kind = "boat", from = { 1413, 63.5, 38.6 }, to = { 1434, 26.1, 73.3 }, dest = "Booty Bay", where = "dockRatchet" },
     { id = "boat_bb_rat", kind = "boat", from = { 1434, 26.1, 73.3 }, to = { 1413, 63.5, 38.6 }, dest = "Ratchet", where = "dockBB" },

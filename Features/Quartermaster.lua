@@ -220,7 +220,7 @@ do
         panel.help = Skin.HeadButton(panel, "?"); panel.help:SetPoint("RIGHT", panel, "TOPRIGHT", -6, -(Window.HEAD_H or 34) / 2)
         panel.help:SetScript("OnEnter", function(self)
             Skin.Tip():SetOwner(self, "ANCHOR_LEFT"); Skin.Tip():AddLine(Core.T("helpHead"))
-            for k = 1, 3 do Skin.Tip():AddLine("|cffccba8f" .. Core.T("qmHelpK" .. k) .. "|r  " .. Core.T("qmHelpV" .. k), 1, 1, 1, true) end
+            for k = 1, 3 do Skin.Tip():AddLine("|cffd4b46a" .. Core.T("qmHelpK" .. k) .. "|r  " .. Core.T("qmHelpV" .. k), 1, 1, 1, true) end
             Skin.Tip():Show()
         end)
         panel.right = Skin.FS(panel, 10, Skin.COL.soft, Skin.FONT, "RIGHT"); panel.right:SetPoint("RIGHT", panel.help, "LEFT", -8, 0)

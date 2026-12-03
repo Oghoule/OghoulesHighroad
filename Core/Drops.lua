@@ -205,6 +205,6 @@ function ns.OnVersion(theirs, sender, mine)
     if VerNum(theirs) > VerNum(mine) then
         warned = true
         local who = sender and sender:match("^([^%-]+)") or "?"
-        print("|cffcdbb8eHighroad|r: " .. ns.T("newVersion", theirs, who))
+        print("|cffd4b46aHighroad|r: " .. ns.T("newVersion", theirs, who))
     end
 end

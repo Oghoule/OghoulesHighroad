@@ -179,8 +179,8 @@ local function BuildRouteStyle(pg)
     optRows[#optRows + 1] = function()
         local wb = ns.Mod.Core.Parcours() == "warband"
         local g = DB.guide
-        sum:SetText(T("optSum", "|cffd6b866" .. Caps(T(wb and "routeWarband" or "routeScout")) .. "|r",
-            "|cffd6b866" .. ((g and Guides[g]) and Caps(ZoneName(g)) or "—") .. "|r"))
+        sum:SetText(T("optSum", "|cffe6c46b" .. Caps(T(wb and "routeWarband" or "routeScout")) .. "|r",
+            "|cffe6c46b" .. ((g and Guides[g]) and Caps(ZoneName(g)) or "—") .. "|r"))
     end
     -- PARCOURS : un clic sur une carte change de parcours (rien n'est perdu)
     local ph = SmallHeader(pg, "secParcours"); ph:SetPoint("TOPLEFT", 0, -26)
@@ -188,7 +188,7 @@ local function BuildRouteStyle(pg)
     for k, r in ipairs({ "warband", "scout" }) do
         local c = CreateFrame("Button", nil, pg); c:SetSize(CWH, 40)
         c:SetPoint("TOPLEFT", (k - 1) * (CWH + 12), -44)
-        local cb = Tex(c, { 0.06, 0.09, 0.18 }, 1, "BACKGROUND"); cb:SetAllPoints()
+        local cb = Tex(c, K.THEME.optCard, 1, "BACKGROUND"); cb:SetAllPoints()   -- couleur du camp (Skin.lua)
         -- v1.52 (demande de l'auteur) : images de l'ecran de choix (Media/Choix*, a lui, hors Git), recadrees sur la
         -- bande des yeux, placee a droite ; version « Fx » en fondu au survol ; fondu sombre a gauche sous le texte.
         -- Seulement avec /highroad art (HighroadDropDB._artPerso) ; sinon la carte reste unie.
@@ -201,7 +201,8 @@ local function BuildRouteStyle(pg)
             local sh = c:CreateTexture(nil, "BACKGROUND", nil, 3)
             sh:SetPoint("TOPLEFT"); sh:SetPoint("BOTTOMLEFT"); sh:SetWidth(math.floor(CWH * 0.62))
             sh:SetColorTexture(1, 1, 1, 1)
-            local d0, d1 = { 0.02, 0.03, 0.07, 0.92 }, { 0.02, 0.03, 0.07, 0 }
+            local o = K.THEME.optShade
+            local d0, d1 = { o[1], o[2], o[3], 0.92 }, { o[1], o[2], o[3], 0 }
             if CreateColor and sh.SetGradient then
                 pcall(sh.SetGradient, sh, "HORIZONTAL", CreateColor(d0[1], d0[2], d0[3], d0[4]), CreateColor(d1[1], d1[2], d1[3], d1[4]))
             elseif sh.SetGradientAlpha then
@@ -507,7 +508,7 @@ local function CreateOptions()
                     b:SetChecked(DB.guide == key)   -- v1.52 : la zone en cours (auto ou choisie) = losange rouge
                     b.label:SetText(ZoneName(key))
                     b.status:SetText((st == "done" and ("|cff9cc7a8" .. Caps(T("stDone")) .. "|r"))
-                        or (st == "low" and ("|cff8c7f62" .. Caps(T("stLow")) .. "|r")) or (lo .. " - " .. hi))
+                        or (st == "low" and ("|cff6f7f9e" .. Caps(T("stLow")) .. "|r")) or (lo .. " - " .. hi))
                     b.tipKey = (st == "low") and "stLowTip" or nil
                     -- v1.52 : zone sautee par la Bande de guerre : grisee, toujours choisissable
                     local C = ns.Mod.Core
@@ -516,7 +517,7 @@ local function CreateOptions()
                     if b.offRoute then
                         b.glow:SetOn(false)
                         if not b.checked and b.label.SetTextColor then b.label:SetTextColor(COL.line[1], COL.line[2], COL.line[3]) end
-                        if st ~= "done" then b.status:SetText("|cff8c7f62" .. Caps(T("stOffRoute")) .. "|r") end
+                        if st ~= "done" then b.status:SetText("|cff6f7f9e" .. Caps(T("stOffRoute")) .. "|r") end
                     end
                 end
             end
@@ -569,8 +570,8 @@ local function CreateOptions()
                     local okL, left = pcall(E.DungeonLeft, d.key)
                     b.glow:SetOn(inRange and okL and (left or 0) > 0)
                     local ideal = E.DungeonIdeal(d.key)
-                    lv:SetText((inRange and "|cffcdbb8e" or "") .. d.min .. "-" .. d.max .. (inRange and "|r" or "")
-                        .. (ideal and ("  |cff8c7f62·|r " .. ((me >= ideal and inRange) and "|cffcdbb8e" or "") .. ideal .. ((me >= ideal and inRange) and "|r" or "")) or ""))
+                    lv:SetText((inRange and "|cffd4b46a" or "") .. d.min .. "-" .. d.max .. (inRange and "|r" or "")
+                        .. (ideal and ("  |cff6f7f9e·|r " .. ((me >= ideal and inRange) and "|cffd4b46a" or "") .. ideal .. ((me >= ideal and inRange) and "|r" or "")) or ""))
                     local okB, take, later, lvlL = pcall(E.DungeonBadge or function() return 0, 0 end, d.key)
                     if not okB then take, later = 0, 0 end
                     b.take, b.later, b.lvlL = take or 0, later or 0, lvlL
@@ -783,9 +784,10 @@ local function CreateOptions()
         row(tg)
         tg:SetScript("OnEnter", function(self)
             local function ico(n, r, g, b) return string.format("|T" .. ns.MEDIA .. "%s:12:12:0:0:32:32:0:32:0:32:%d:%d:%d|t", n, r, g, b) end
+            local ac, go = K.THEME.iconAccent, K.THEME.iconGold   -- couleurs du camp (Skin.lua, THEMES)
             E.Tip():SetOwner(self, "ANCHOR_RIGHT"); E.Tip():AddLine(T("targets"))
-            E.Tip():AddLine(T("tgtLegend", ico("IcoAccept", 214, 184, 102), ico("IcoTurnin", 156, 199, 168),
-                ico("IcoDo", 205, 187, 142), "|TInterface\\Minimap\\Tracking\\FlightMaster:12|t"), 1, 1, 1, true)
+            E.Tip():AddLine(T("tgtLegend", ico("IcoAccept", ac[1], ac[2], ac[3]), ico("IcoTurnin", 156, 199, 168),
+                ico("IcoDo", go[1], go[2], go[3]), "|TInterface\\Minimap\\Tracking\\FlightMaster:12|t"), 1, 1, 1, true)
             E.Tip():Show()
         end)
     end

@@ -1,4 +1,4 @@
--- GENERE par classtrainers.py : entraineurs de classe (Horde), maitres d'armes (WEAPON) et cuisine (COOK).
+-- GENERE par classtrainers.py : entraineurs de classe (Alliance), maitres d'armes (WEAPON) et cuisine (COOK).
 local _, ns = ...
 ns.ClassTrainers = {
   COOK = {

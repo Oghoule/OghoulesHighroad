@@ -44,7 +44,7 @@ ns.Trace = function(name)
     ns.lastTrace = { name, GetTime and GetTime() or 0 }
     if traced[name] then return end
     traced[name] = true
-    if ns.traceOn and DEFAULT_CHAT_FRAME then DEFAULT_CHAT_FRAME:AddMessage("|cff8c7f62Highroad trace : " .. name .. "|r") end
+    if ns.traceOn and DEFAULT_CHAT_FRAME then DEFAULT_CHAT_FRAME:AddMessage("|cff6f7f9eHighroad trace : " .. name .. "|r") end
 end
 -- Diagnostic : toute action bloquee par le jeu est notee des le chargement et affichee une fois connecte
 do
@@ -54,7 +54,7 @@ do
         if #blocked == 0 or not DEFAULT_CHAT_FRAME then return end
         -- v1.50 : Lang vit dans le module Core (avant : cherche ici hors de l'environnement prive, toujours vide -> francais)
         local Lang = ns.Mod.Core.Lang
-        for _, m in ipairs(blocked) do DEFAULT_CHAT_FRAME:AddMessage("|T" .. ns.MEDIA .. "Gem:12:12:0:0|t |cffcdbb8eHighroad|r : |cffc24a3e" .. ((Lang and Lang() == "en") and "action blocked by the game" or "action bloquée par le jeu") .. "|r : " .. m) end
+        for _, m in ipairs(blocked) do DEFAULT_CHAT_FRAME:AddMessage("|T" .. ns.MEDIA .. "Gem:12:12:0:0|t |cffd4b46aHighroad|r : |cffc24a3e" .. ((Lang and Lang() == "en") and "action blocked by the game" or "action bloquée par le jeu") .. "|r : " .. m) end
         wipe(blocked)
     end
     fr:SetScript("OnEvent", function(_, event, who, fn)
@@ -139,7 +139,7 @@ CHAIN, MAXLVL, DUNGEONS, IS_DUNGEON = Core.D.CHAIN, Core.D.MAXLVL, Core.D.DUNGEO
 IS_DUNGEON_SET = IS_DUNGEON
 
 ICON = ns.MEDIA .. "Highroad64"
-VERSION = "1.59"
+VERSION = "1.60"
 MINLVL, MAIN_ORDER = Core.D.MINLVL, Core.D.MAIN_ORDER
 -- v1.41 (audit) : coche de l'addon (case cochee doree, comme les objectifs) au lieu de la coche verte du jeu
 CHECK = "|T" .. ns.MEDIA .. "BoxDone:12:12|t"
@@ -150,6 +150,10 @@ DOT = "|cff888888-|r"
 -- Langue (francais / anglais)
 ------------------------------------------------------------------
 LANG = ns.LANG
+do  -- textes de l'autre camp (Highroad : D.FACTION = "Alliance", Locale.lua › ns.LANG_CAMP) : une fois au chargement
+    local camp = ns.LANG_CAMP and ns.LANG_CAMP[Core.D.FACTION]
+    if camp then for lg, t in pairs(camp) do for k, v in pairs(t) do LANG[lg][k] = v end end end
+end
 
 function Core.Lang()
     if State.DB and State.DB.lang then return State.DB.lang end
@@ -203,7 +207,7 @@ function Core.say(msg, important)
     if important ~= "error" and not State.inCommand and lvl ~= "all" then
         if lvl == "none" or not important then return end
     end
-    print("|T" .. ns.MEDIA .. "Gem:12:12:0:0|t |cffcdbb8eHighroad|r : " .. tostring(msg))
+    print("|T" .. ns.MEDIA .. "Gem:12:12:0:0|t |cffd4b46aHighroad|r : " .. tostring(msg))
 end
 
 ------------------------------------------------------------------
@@ -514,11 +518,14 @@ function FindAnchor()
     local total, done, anchor = 0, 0, 0
     for i, s in ipairs(State.steps) do
         -- v1.47 : les « Rendre » d'une chaine integree ne comptent pas (rendue tot, elle ferait tout sauter)
-        if s.t == "turnin" and Applies(s) and not s.woven then
+        -- v1.60 : ni les remises facultatives (souvent deja faites ailleurs : rattrapages, quete aussi dans un autre guide)
+        if s.t == "turnin" and Applies(s) and not s.woven and not s.optional then
             total = total + 1
             local isDone = false
+            local early = State.DB.early
             for _, id in ipairs(Ids(s)) do
-                if Core.Rendue(id) and not State.DB.ignored[id] then isDone = true; break end
+                -- v1.60 : remise faite en passant (Near.NearPick) : comptee faite, mais jamais prise pour ancre
+                if Core.Rendue(id) and not State.DB.ignored[id] and not (early and early[id]) then isDone = true; break end
             end
             if isDone then
                 done = done + 1
@@ -683,6 +690,13 @@ function Core.Compute()
             -- 2026-12-02 : un palier de niveau ne saute que si l'etape suivante est vraiment faite. Sous le
             -- niveau, la prise qui le suit est justement sautee (« skip », niveau requis pas atteint) : le palier
             -- sautait alors toujours et ne s'affichait jamais.
+            -- v1.60 : une prise sautee faute de niveau (pas encore prenable) ne fait pas sauter ce qui la precede :
+            -- on regarde l'etape d'apres. Avant, Attunement to the Core (niveau 55) faisait sauter en cascade
+            -- toutes les facultatives d'avant (Dragonkin Menace, Highroad, arrivee au 54).
+            local lvl = UnitLevel("player") or 60
+            while s.t ~= "level" and j <= n and State.doneCache[j] == "skip" and State.steps[j].t == "accept" and (State.steps[j].req or 0) > lvl do
+                j = NextApplicable(j)
+            end
             if j <= n and State.doneCache[j] and (s.t ~= "level" or State.doneCache[j] == "done") then
                 State.doneCache[i] = "skip"
             end

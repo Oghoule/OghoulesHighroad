@@ -11,7 +11,7 @@ local Quartermaster = ns.Mod.Quartermaster -- v1.50 : module
 local Border, COL, Caps, Chip, ChipScale, DISPLAY, Diamond, DiamondCheck, Divider
 local FONT, FS, FadeIn, FadeOut, FlatButton, Glyph, GoldFrame, HEX, HeadButton, INNER, Layout
 local MapBar, PAD, PopupVisible, ScaleGrip, SectionHead, Shine, Spaced, Tex, TitledRule, Toast
-local HighroadName
+local HighroadName, THEME
 local Flow = ns.Mod.Flow -- v1.50 : module
 local Near = ns.Mod.Near -- v1.50 : module
 local Est = ns.Mod.Est -- v1.50 : module
@@ -27,13 +27,43 @@ local advicePos, adviceT, autoGoBusy, lightCtx, StepPos
 ------------------------------------------------------------------
 FONT, DISPLAY = "Fonts\\FRIZQT__.TTF", "Fonts\\MORPHEUS.TTF"
 COL = {
-    bg = { 0.031, 0.043, 0.071 }, white = { 0.90, 0.92, 0.96 }, soft = { 0.70, 0.75, 0.84 },
-    gold = { 0.78, 0.66, 0.38 }, accent = { 0.90, 0.76, 0.42 }, line = { 0.24, 0.30, 0.42 },
-    faint = { 0.15, 0.19, 0.28 }, red = { 0.20, 0.42, 0.85 }, green = { 0.61, 0.78, 0.66 },
-    panel = { 0.051, 0.067, 0.106 }, warn = { 0.84, 0.60, 0.40 }, edge = { 0.36, 0.30, 0.16 },
-    cream = { 0.96, 0.90, 0.72 }, ink = { 0.88, 0.90, 0.95 }, dim = { 0.33, 0.39, 0.52 },
+    bg = { 0.047, 0.043, 0.039 }, white = { 0.93, 0.90, 0.85 }, soft = { 0.79, 0.75, 0.68 },
+    gold = { 0.66, 0.60, 0.48 }, accent = { 0.80, 0.73, 0.56 }, line = { 0.35, 0.32, 0.26 },
+    faint = { 0.23, 0.21, 0.17 }, red = { 0.62, 0.16, 0.16 }, green = { 0.61, 0.78, 0.66 },
+    panel = { 0.082, 0.078, 0.071 }, warn = { 0.84, 0.60, 0.40 }, edge = { 0.29, 0.25, 0.16 },
+    cream = { 0.945, 0.886, 0.722 }, ink = { 0.91, 0.87, 0.78 }, dim = { 0.44, 0.39, 0.31 },
 }
--- memes teintes pour le texte du chat, des fiches et des listes (|cff..)
+-- Theme par camp (refonte 2026-12-02) : Highroad (D.FACTION = "Alliance") en bleu et or. « col » = couleurs de COL
+-- qui changent ; le reste = couleurs en dur de Choice.lua, Options.lua, Arrow.lua. Choisi une fois au chargement.
+local THEMES = {
+    Horde = {
+        gameArt = 2139059,   -- interface/framegeneral/uiframehordebackground.blp
+        choiceArt = { 0.75, 0.35, 0.3 }, choiceBase = { 0.24, 0.09, 0.08 }, choiceLit = { 1, 0.85, 0.7 },
+        choiceShade = { 0.04, 0.02, 0.02 }, choiceGem = { 0.78, 0.22, 0.18 },
+        optCard = { 0.16, 0.06, 0.05 }, optShade = { 0.06, 0.03, 0.02 },
+        arrowGem = { 0.80, 0.14, 0.18 }, arrowEdge = { 0.08, 0.05, 0.03 },
+        iconGold = { 205, 187, 142 }, iconAccent = { 214, 184, 102 },   -- icones en ligne |T..|t (0-255, Near, Options)
+    },
+    Alliance = {
+        col = {
+            bg = { 0.031, 0.043, 0.071 }, white = { 0.90, 0.92, 0.96 }, soft = { 0.70, 0.75, 0.84 },
+            gold = { 0.78, 0.66, 0.38 }, accent = { 0.90, 0.76, 0.42 }, line = { 0.24, 0.30, 0.42 },
+            faint = { 0.15, 0.19, 0.28 }, red = { 0.20, 0.42, 0.85 },   -- red = l'accent (bleu Alliance)
+            panel = { 0.051, 0.067, 0.106 }, edge = { 0.36, 0.30, 0.16 },
+            cream = { 0.96, 0.90, 0.72 }, ink = { 0.88, 0.90, 0.95 }, dim = { 0.33, 0.39, 0.52 },
+        },
+        gameArt = "Interface\\FrameGeneral\\UIFrameAllianceBackground",
+        choiceArt = { 0.45, 0.58, 0.9 }, choiceBase = { 0.07, 0.11, 0.24 }, choiceLit = { 0.75, 0.85, 1 },
+        choiceShade = { 0.02, 0.03, 0.07 }, choiceGem = { 0.22, 0.45, 0.9 },
+        optCard = { 0.06, 0.09, 0.18 }, optShade = { 0.02, 0.03, 0.07 },
+        arrowGem = { 0.25, 0.50, 1.00 }, arrowEdge = { 0.03, 0.05, 0.10 },
+        iconGold = { 212, 180, 106 }, iconAccent = { 230, 196, 107 },   -- = teintes d4b46a, e6c46b (HEX de highroad_identite.py)
+    },
+}
+THEME = THEMES[Core.D and Core.D.FACTION] or THEMES.Horde
+if THEME.col then for k, v in pairs(THEME.col) do COL[k] = v end end
+-- memes teintes pour le texte du chat, des fiches et des listes (|cff..). Highroad : remplacees a la fabrication,
+-- comme toutes les teintes |cff.. de l'addon (highroad_identite.py › HEX), pas par THEMES.
 HEX = { gold = "d4b46a", accent = "e6c46b", soft = "a9b6cc", faint = "6f7f9e", red = "c24a3e", green = "9cc7a8", chain = "a99cc0" }
 -- capitales espacees (le jeu n'a pas d'espacement de lettres)
 function Spaced(str)
@@ -660,7 +690,7 @@ function Skin.RefreshInner(forceWP)
         end
         if Core.f.caveBtn then
             local cave = sp and (sp.kind == "enter" or sp.kind == "exit")
-            if cave then Core.f.caveBtn.label:SetText("|cff8c7f62" .. Core.T("caveWrong") .. "|r") end
+            if cave then Core.f.caveBtn.label:SetText("|cff6f7f9e" .. Core.T("caveWrong") .. "|r") end
             Core.f.caveBtn:SetShown(cave and true or false)
         end
         local tr = (not State.peek) and Route.TransportFor(dest) or nil
@@ -700,15 +730,15 @@ function Skin.RefreshInner(forceWP)
         -- v1.52 (audit) : un detour (entraineur, quete de donjon en passant, prerequis) prend l'en-tete : c'est la
         -- que va la fleche. L'etape du guide passe en sous-titre « Ensuite : ... ».
         if det then
-            Core.f.kind:SetText("|cffd69a66" .. Caps(Core.T("detTag")) .. "|r  |cff8c7f62·|r  |cff" .. kc .. Caps(det.train and Core.T("detTrain") or Core.T(g.t)) .. "|r")
+            Core.f.kind:SetText("|cffd69a66" .. Caps(Core.T("detTag")) .. "|r  |cff6f7f9e·|r  |cff" .. kc .. Caps(det.train and Core.T("detTrain") or Core.T(g.t)) .. "|r")
         else
-        Core.f.kind:SetText("|cff" .. kc .. Caps(kindTxt) .. "|r" .. (nq > 1 and ("  |cff8c7f62·|r  |cff" .. kc .. Caps(Core.T("nQuests", nq)) .. "|r") or "")
-            .. (s.optional and ("   |cff8c7f62" .. Core.T("optional") .. "|r") or "")
-            .. (s.woven and ("   |cffcdbb8e" .. Caps(Core.T("wovenTag")) .. "|r") or "")   -- v1.47 : etape d'une chaine integree
+        Core.f.kind:SetText("|cff" .. kc .. Caps(kindTxt) .. "|r" .. (nq > 1 and ("  |cff6f7f9e·|r  |cff" .. kc .. Caps(Core.T("nQuests", nq)) .. "|r") or "")
+            .. (s.optional and ("   |cff6f7f9e" .. Core.T("optional") .. "|r") or "")
+            .. (s.woven and ("   |cffd4b46a" .. Caps(Core.T("wovenTag")) .. "|r") or "")   -- v1.47 : etape d'une chaine integree
             .. (st == "done" and ("  " .. Core.CHECK .. " |cff9cc7a8" .. Core.T("stepDone") .. "|r")
-                or st == "skip" and ("   |cff8c7f62" .. Core.T("skipped") .. "|r")
+                or st == "skip" and ("   |cff6f7f9e" .. Core.T("skipped") .. "|r")
                 or State.peek and ("   |cffd69a66" .. Core.T("stepTodo") .. "|r") or "")
-            .. ((not State.peek and State.focus) and ("   |cffcdbb8e" .. Core.T("chosen") .. "|r") or "")
+            .. ((not State.peek and State.focus) and ("   |cffd4b46a" .. Core.T("chosen") .. "|r") or "")
             .. ((not State.peek and not State.focus and Near.nearKind and i == State.current) and ("   |cff9cc7a8" .. Core.T(Near.nearKind == "pass" and "nearPass" or "nearNear") .. "|r") or ""))
         end
         -- rendement estime (quete + monstres) compare au simple farm de monstres de ton niveau
@@ -741,7 +771,7 @@ function Skin.RefreshInner(forceWP)
             local nxt = (qn and qn ~= "") and qn or ((Core.StepText(s) or ""):gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""):gsub("\n.*", ""):sub(1, 60))
             local verb = Core.T(s.t) or ""
             if Core.f.qsub then
-                Core.f.qsub:SetText("|cff8c7f62" .. Core.T("detThen", (verb ~= "" and (verb .. " — ") or "") .. nxt) .. "|r"); Core.f.qsub:Show()
+                Core.f.qsub:SetText("|cff6f7f9e" .. Core.T("detThen", (verb ~= "" and (verb .. " — ") or "") .. nxt) .. "|r"); Core.f.qsub:Show()
             end
             Core.f.miniHead, Core.f.miniVerb = det.name, Core.T("detTag")
         elseif s.t == "dungeon" and s.dg then
@@ -752,7 +782,7 @@ function Skin.RefreshInner(forceWP)
             local okE, mins, xp = pcall(Est.DungeonStepEstimate, s.dg)
             if Core.f.qsub then
                 local on = okE and mins and true or false
-                Core.f.qsub:SetText(on and ("|cff8c7f62" .. Core.T("dsEstShort", mins, Est.FormatNum(xp or 0)) .. "|r") or "")
+                Core.f.qsub:SetText(on and ("|cff6f7f9e" .. Core.T("dsEstShort", mins, Est.FormatNum(xp or 0)) .. "|r") or "")
                 Core.f.qsub:SetShown(on)
             end
             Core.f.miniHead, Core.f.miniVerb = dn, Core.T("dungeon")
@@ -835,7 +865,7 @@ function Skin.RefreshInner(forceWP)
             local qid = type(s.id) == "number" and s.id or (type(s.id) == "table" and s.id[1])
             local tip = qid and ns.Tips[qid]
             Core.f.tipText = tip and ((Core.Lang() == "en") and tip[2] or tip[1]) or nil
-            if tip then body = body .. "\n\n|cffd6b866" .. Core.T("tipLbl") .. "|r  |cff8c7f62" .. Core.T("tipHint") .. "|r" end
+            if tip then body = body .. "\n\n|cffe6c46b" .. Core.T("tipLbl") .. "|r  |cff6f7f9e" .. Core.T("tipHint") .. "|r" end
         end
         -- taux de drop des objets encore a trouver (tes mesures + groupe/guilde, sinon Questie)
         if s.t == "do" or (det and not det.done) then
@@ -848,12 +878,12 @@ function Skin.RefreshInner(forceWP)
                         local pct = math.floor(dr.rate * 100 + 0.5)
                         local how = (dr.how == "unique") and Core.T("dropHowUnique") or (dr.how == "measured") and Core.T("dropHowMeasured", dr.k)
                             or (dr.how == "questie") and Core.T("dropHowQuestie", dr.k or 0) or Core.T("dropHowAssumed", dr.k or 0)
-                        lines[#lines + 1] = (dr.name or "?") .. " : |cffffd100" .. pct .. " %|r  |cff8c7f62" .. how .. "|r"
+                        lines[#lines + 1] = (dr.name or "?") .. " : |cffffd100" .. pct .. " %|r  |cff6f7f9e" .. how .. "|r"
                       end
                     end
                 end
             end
-            if #lines > 0 then body = body .. "\n\n|cffd6b866" .. Core.T("dropLbl") .. "|r\n" .. table.concat(lines, "\n") end
+            if #lines > 0 then body = body .. "\n\n|cffe6c46b" .. Core.T("dropLbl") .. "|r\n" .. table.concat(lines, "\n") end
         end
         -- donjon : un objectif a faire apres l'entree se fait avec le groupe (les monstres pres de l'entree sont
         -- souvent elites, meme hors du portail)
@@ -891,15 +921,15 @@ function Skin.RefreshInner(forceWP)
             if dt then
                 local had = type(rawget(Core.f, "tipText")) == "string"
                 Core.f.tipText = (had and (Core.f.tipText .. "\n\n") or "") .. dt
-                if not had then body = body .. "\n\n|cffd6b866" .. Core.T("tipLbl") .. "|r  |cff8c7f62" .. Core.T("tipHint") .. "|r" end
+                if not had then body = body .. "\n\n|cffe6c46b" .. Core.T("tipLbl") .. "|r  |cff6f7f9e" .. Core.T("tipHint") .. "|r" end
             end
         end
         -- donjon : toutes les quetes en main, on marche sur l'entree
-        if s.t == "go" and Core.IS_DUNGEON[State.DB.guide] and not State.peek then body = "|cffd6b866" .. DungeonLore(zone) .. "|r\n\n" .. body end
+        if s.t == "go" and Core.IS_DUNGEON[State.DB.guide] and not State.peek then body = "|cffe6c46b" .. DungeonLore(zone) .. "|r\n\n" .. body end
         -- v1.52 : etape « Donjon » (parcours Bande de guerre) : le donjon, ses quetes en main, cherche un groupe
         -- (v1.52, audit A : nom, quetes et estimation sont dans la carte du haut ; ici seulement le mode d'emploi)
         if s.t == "dungeon" and s.dg and not det then
-            body = "|cff8c7f62" .. Core.T("dsHelp") .. "|r" .. (body ~= "" and ("\n\n" .. body) or "")
+            body = "|cff6f7f9e" .. Core.T("dsHelp") .. "|r" .. (body ~= "" and ("\n\n" .. body) or "")
         end
         body = body:gsub("^%s+", ""):gsub("%s+$", "")
         if ab and at and #around > 0 then
@@ -1022,7 +1052,7 @@ function Skin.RefreshInner(forceWP)
                 items[#items + 1] = { idx = j, text = label, icon = STEP_ICON[t.t], tint = STEP_TINT[t.t], right = right }
             end
         end
-        Core.f.list:SetText(#items > 0 and (Caps(Core.T("thenLbl")) .. (Core.dynOrder and ("   |cffcdbb8e" .. Core.T("optimized") .. "|r") or "")) or "")
+        Core.f.list:SetText(#items > 0 and (Caps(Core.T("thenLbl")) .. (Core.dynOrder and ("   |cffd4b46a" .. Core.T("optimized") .. "|r") or "")) or "")
         SetUpcoming(items, passed)
         -- chaine : cliquer ramene a la premiere etape de la chaine qui reste a faire
         local ch = Core.chainOf[i]
@@ -1049,7 +1079,7 @@ function Skin.RefreshInner(forceWP)
         if li then
             local need = Est.ChainFor(State.steps[li].id) or {}
             Core.f.lockBtn.idx = li
-            Core.f.lockBtn.label:SetText("|cffd69a66" .. Core.T("lockLine", Core.QName(State.steps[li]) or "?") .. "|r  |cff8c7f62"
+            Core.f.lockBtn.label:SetText("|cffd69a66" .. Core.T("lockLine", Core.QName(State.steps[li]) or "?") .. "|r  |cff6f7f9e"
                 .. Core.T("lockNeed", #need) .. (#locks > 1 and ("  (+" .. (#locks - 1) .. ")") or "") .. "|r")
             Core.f.lockBtn:Show()
         else
@@ -1558,7 +1588,7 @@ local function QDetails(row)
     local q = row.q
     local ent = Flow.DgEntrance() or 0
     local lines = {}
-    if row.later then lines[#lines + 1] = "|cff8c7f62" .. Core.T("dgStartsIn") .. "|r  " .. Core.StepText(row.acc) end
+    if row.later then lines[#lines + 1] = "|cff6f7f9e" .. Core.T("dgStartsIn") .. "|r  " .. Core.StepText(row.acc) end
     -- v1.41 : quete dans ton journal : une ligne par objectif (monstre ou objet) avec son compteur, plutot que
     -- le long texte de l'etape (« tue 7 Deviate Ravagers, 7 Deviate Vipers... »). Les objectifs finis sont grises.
     local objLines = {}
@@ -1571,8 +1601,8 @@ local function QDetails(row)
                     -- « Deviate Ravager slain: 3/7 » -> nom a gauche, compteur a droite
                     local name = txt:gsub("^%s*%d+/%d+%s*", ""):gsub(":?%s*%d+/%d+%s*$", ""):gsub("%s+slain$", ""):gsub("%s+tué[e]?s?$", "")
                     local cnt = (o.numRequired and o.numRequired > 0) and ((o.numFulfilled or 0) .. "/" .. o.numRequired) or ""
-                    local col = o.finished and "|cff6f6450" or "|cffe6dcc8"
-                    objLines[#objLines + 1] = col .. name .. "|r" .. (cnt ~= "" and ("   " .. (o.finished and "|cff6f6450" or "|cffd6b866") .. cnt .. "|r") or "")
+                    local col = o.finished and "|cff56627a" or "|cffe6e9f0"
+                    objLines[#objLines + 1] = col .. name .. "|r" .. (cnt ~= "" and ("   " .. (o.finished and "|cff56627a" or "|cffe6c46b") .. cnt .. "|r") or "")
                 end
             end
         end
@@ -1587,14 +1617,14 @@ local function QDetails(row)
     end
     if Est.EST[q] and Core.logById[q] == false then
         for _, dr in ipairs(Est.Estimate({ q }, false).drops) do
-            lines[#lines + 1] = "|cff8c7f62" .. Core.T("dropLbl") .. " :|r " .. (dr.name or "?") .. " |cffffd100" .. math.floor(dr.rate * 100 + 0.5) .. " %|r"
+            lines[#lines + 1] = "|cff6f7f9e" .. Core.T("dropLbl") .. " :|r " .. (dr.name or "?") .. " |cffffd100" .. math.floor(dr.rate * 100 + 0.5) .. " %|r"
         end
     end
     local tip = ns.Tips and ns.Tips[q]
-    if State.DB.tips ~= false and tip then lines[#lines + 1] = "|cffd6b866" .. Core.T("tipLbl") .. "|r  " .. ((Core.Lang() == "en") and tip[2] or tip[1]) end
+    if State.DB.tips ~= false and tip then lines[#lines + 1] = "|cffe6c46b" .. Core.T("tipLbl") .. "|r  " .. ((Core.Lang() == "en") and tip[2] or tip[1]) end
     for j = ent + 1, #State.steps do
         local s = State.steps[j]
-        if s.t == "turnin" and Core.Applies(s) and HasQ(s, q) then lines[#lines + 1] = "|cff8c7f62" .. Core.T("dgTurnin") .. "|r  " .. Core.StepText(s); break end
+        if s.t == "turnin" and Core.Applies(s) and HasQ(s, q) then lines[#lines + 1] = "|cff6f7f9e" .. Core.T("dgTurnin") .. "|r  " .. Core.StepText(s); break end
     end
     return table.concat(lines, "\n\n")
 end
@@ -1630,7 +1660,7 @@ function DungeonLogRender()
     local nq = 0; for _, r in ipairs(list) do if not r.later then nq = nq + 1 end end
     SetHeader(zone, Core.T("dgCount", done, nq), nq > 0 and done / nq or 0)
     if Core.f.badge then Core.f.badge:Hide(); Core.f.qsub:Hide(); Core.f.dest:Hide() end
-    Core.f.kind:SetText("|cffcdbb8e" .. Caps(Core.T("dgLog")) .. "|r"); Core.f.kind:Show(); Core.f.dist:SetText("")
+    Core.f.kind:SetText("|cffd4b46a" .. Caps(Core.T("dgLog")) .. "|r"); Core.f.kind:Show(); Core.f.dist:SetText("")
     Core.f.qtitle:Hide(); Core.f.text:SetText("|cffd69a66" .. Core.T("dgGroup") .. "|r"); Core.f.text:Show(); SetRoute({}); Core.f.coord:Hide(); Core.f.chainBtn:Hide(); Core.f.lockBtn:Hide()
     if Core.f.caveBtn then Core.f.caveBtn:Hide() end
     if Core.f.nowBtn then Core.f.nowBtn:Hide() end
@@ -1647,13 +1677,13 @@ function DungeonLogRender()
         r.q = row.q
         local open = Skin.DL.open == row.q
         r.arrow:SetText(open and "v" or ">")
-        r.name:SetText(row.later and ("|cff8c7f62" .. row.name .. "|r") or row.name)
-        r.prog:SetText(row.later and ("|cff8c7f62" .. Core.T("dgLater") .. "|r") or row.prog)
+        r.name:SetText(row.later and ("|cff6f7f9e" .. row.name .. "|r") or row.name)
+        r.prog:SetText(row.later and ("|cff6f7f9e" .. Core.T("dgLater") .. "|r") or row.prog)
         r:Show()
         if open then Skin.DL.tip:SetText(QDetails(row)); Skin.DL.tip:Show(); Skin.DL.after = k end
     end
     Skin.DL.n = math.min(#list, 12)
-    if #list > 12 then Core.f.text:SetText("|cffd69a66" .. Core.T("dgGroup") .. "|r\n|cff8c7f62" .. Core.T("dgMore", #list - 12) .. "|r") end
+    if #list > 12 then Core.f.text:SetText("|cffd69a66" .. Core.T("dgGroup") .. "|r\n|cff6f7f9e" .. Core.T("dgMore", #list - 12) .. "|r") end
     if #list == 0 then Core.f.text:SetText(Core.T("dgEmpty")); Core.f.text:Show() end
     SetSkip("dgExit")
     if ns.Targets then ns.Targets.Update(State.steps[State.current]) end
@@ -1665,6 +1695,7 @@ do
     local M = ns.Mod.Skin
     M.Border = Border
     M.COL = COL
+    M.THEME = THEME
     M.Caps = Caps
     M.Chip = Chip
     M.ChipScale = ChipScale

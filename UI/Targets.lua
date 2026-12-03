@@ -63,7 +63,7 @@ do
         local help = Skin.HeadButton(panel, "?"); help:SetPoint("RIGHT", panel, "TOPRIGHT", -5, -HDR / 2)
         help:SetScript("OnEnter", function(self)
             Skin.Tip():SetOwner(self, "ANCHOR_RIGHT"); Skin.Tip():AddLine(Core.T("helpHead"))
-            for k = 1, 4 do Skin.Tip():AddLine("|cffccba8f" .. Core.T("tgtHelpK" .. k) .. "|r  " .. Core.T("tgtHelpV" .. k), 1, 1, 1, true) end
+            for k = 1, 4 do Skin.Tip():AddLine("|cffd4b46a" .. Core.T("tgtHelpK" .. k) .. "|r  " .. Core.T("tgtHelpV" .. k), 1, 1, 1, true) end
             Skin.Tip():Show()
         end)
         panel:EnableMouse(true); panel:SetMovable(true); panel:RegisterForDrag("LeftButton")

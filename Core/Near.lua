@@ -25,13 +25,13 @@ local MobZonePoint, PassageKey, StepPointKey
 -- titre en couleur + une ligne par element, en retrait avec un losange
 -- icone de l'addon en ligne, teintee (r, g, b de 0 a 255)
 function InlineIcon(name, size, rgb)
-    rgb = rgb or { 205, 187, 142 }
+    rgb = rgb or Skin.THEME.iconGold   -- couleur du camp (Skin.lua, THEMES)
     return string.format("|TInterface\\AddOns\\%s\\Media\\%s:%d:%d:0:0:32:32:0:32:0:32:%d:%d:%d|t", ADDON, name, size, size, rgb[1], rgb[2], rgb[3])
 end
 function ListBlock(title, items, col, icon)
     local out = { "|cff" .. (col or "d4b46a") .. title .. "|r" }
     for _, it in ipairs(items) do
-        out[#out + 1] = "   " .. (icon or ("|TInterface\\AddOns\\" .. ADDON .. "\\Media\\Gem:8|t")) .. " |cffe9dfc8" .. it .. "|r"
+        out[#out + 1] = "   " .. (icon or ("|TInterface\\AddOns\\" .. ADDON .. "\\Media\\Gem:8|t")) .. " |cffe6e9f0" .. it .. "|r"
     end
     return table.concat(out, "\n")
 end
@@ -125,6 +125,12 @@ function Near.NearPick(cur)
         j = j + 1
     end
     lastPick = best
+    -- v1.60 : remise proposee « en passant », loin devant dans le guide : elle ne deplacera pas l'ancre (FindAnchor),
+    -- sinon toutes les prises d'entre deux etaient perdues (Practical Prey a Sen'jin, Raptor Horns a Ratchet)
+    if best and kind == "pass" and State.steps[best].t == "turnin" and not State.computingOther then
+        State.DB.early = State.DB.early or {}
+        for _, id in ipairs(Core.Ids(State.steps[best])) do State.DB.early[id] = true end
+    end
     if best and best ~= cur then Near.nearKind = kind; return best end
     return nil
 end
@@ -595,7 +601,7 @@ function ErrandPoint(me)
     return { m = e.m, x = e.x, y = e.y, name = e.name, kind = "errand" }
 end
 
--- Villes fermees (Stormwind, Ironforge, Darnassus) : on y entre et on en sort par la porte,
+-- Villes fermees (Orgrimmar, Thunder Bluff, Undercity) : on y entre et on en sort par la porte,
 -- pas a vol d'oiseau a travers les murs (v1.39). Les portes sont dans D.GATES (Data.lua).
 local WALLED = ns.Data.WALLED or {}  -- Data.lua (v1.58)
 local gateFly = { key = nil, t = 0, fly = false }
@@ -872,7 +878,7 @@ end
 -- (ou « rends-la » si elle est finie dans ton journal). Le niveau requis de la quete suffit comme filtre.
 -- OK = on ne la propose plus (DB.dgPickSkip). Jamais en donjon, en chasse (Faire / Monte au niveau), ni si la
 -- quete est dans le guide en cours (il s'en occupe deja), ni avec un journal presque plein (35 quetes).
--- Grandes villes (Stormwind, Ironforge, Darnassus), ou se donnent beaucoup de quetes de donjon : toute la
+-- Grandes villes (Orgrimmar, Thunder Bluff, Undercity), ou se donnent beaucoup de quetes de donjon : toute la
 -- ville compte (le PNJ le plus proche d'abord, un a la fois).
 local PICK_R, PICK_LOG = 60, 35
 local PICK_CITY = { [1454] = true, [1456] = true, [1458] = true }
@@ -1062,7 +1068,7 @@ function LiveObjectives(s)
             local e = Est.EST[q] or {}
             local lines = {}
             if #ids > 1 then
-                lines[#lines + 1] = "|cff8c7f62" .. (Core.QuestTitle(q) or e.n or ("#" .. q)) .. "|r"
+                lines[#lines + 1] = "|cff6f7f9e" .. (Core.QuestTitle(q) or e.n or ("#" .. q)) .. "|r"
                 rows[#rows + 1] = { k = "quest", text = Core.QuestTitle(q) or e.n or ("#" .. q) }
             end
             local lastVerb
@@ -1082,13 +1088,13 @@ function LiveObjectives(s)
                     end
                     verb = Core.T(key) .. src
                 else verb = Core.T(key) end
-                if verb ~= lastVerb then lines[#lines + 1] = "|cffcdbb8e" .. verb .. "|r"; rows[#rows + 1] = { k = "verb", text = verb }; lastVerb = verb end
+                if verb ~= lastVerb then lines[#lines + 1] = "|cffd4b46a" .. verb .. "|r"; rows[#rows + 1] = { k = "verb", text = verb }; lastVerb = verb end
                 local have, need = o.numFulfilled or 0, o.numRequired or 1
                 local name = cleanObj(o.text)
                 if o.finished then
-                    lines[#lines + 1] = "|TInterface\\AddOns\\" .. ADDON .. "\\Media\\BoxDone:16|t |cff6f6450" .. name .. "  " .. have .. "/" .. need .. "|r"
+                    lines[#lines + 1] = "|TInterface\\AddOns\\" .. ADDON .. "\\Media\\BoxDone:16|t |cff56627a" .. name .. "  " .. have .. "/" .. need .. "|r"
                 else
-                    lines[#lines + 1] = "|TInterface\\AddOns\\" .. ADDON .. "\\Media\\Box:16|t |cffe9dfc8" .. name .. "|r  |cffa89a7c" .. have .. "/" .. need .. "|r"
+                    lines[#lines + 1] = "|TInterface\\AddOns\\" .. ADDON .. "\\Media\\Box:16|t |cffe6e9f0" .. name .. "|r  |cff8f9bb3" .. have .. "/" .. need .. "|r"
                 end
                 rows[#rows + 1] = { k = "obj", text = name, count = have .. "/" .. need, done = o.finished and true or false }
                 n = n + 1
@@ -1127,7 +1133,7 @@ function FollowUpAccepts(i)
         j = Core.NextApplicable(j)
     end
     if #names == 0 then return nil end
-    return ListBlock(Core.T("thenTalk"), names, "e6c46b", InlineIcon("IcoAccept", 12, { 214, 184, 102 }))
+    return ListBlock(Core.T("thenTalk"), names, "e6c46b", InlineIcon("IcoAccept", 12, Skin.THEME.iconAccent))
 end
 
 -- plusieurs quetes a prendre au meme endroit : on les annonce ensemble
@@ -1148,7 +1154,7 @@ function AcceptGroup(i)
         end
     end
     if #names < 2 then return nil end
-    return ListBlock(Core.T("acceptHere"), names, "d69a66", InlineIcon("IcoAccept", 12, { 214, 184, 102 }))
+    return ListBlock(Core.T("acceptHere"), names, "d69a66", InlineIcon("IcoAccept", 12, Skin.THEME.iconAccent))
 end
 
 -- v1.50 : ce que ce fichier offre aux autres (ns.Mod.Near)

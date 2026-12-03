@@ -534,7 +534,7 @@ function Report(arg)
             local g = Core.Guides and Core.Guides[p.guide or ""]
             local route = Core.T(p.route == "warband" and "teamWarband" or "teamScout")
             Core.say(Core.T("teamLine", m.name, p.lvl or 0, route, g and Core.Title(g) or "?", nd, nl)
-                .. (p.fake and ("  |cff8c7f62" .. Core.T("teamFake") .. "|r") or ""))
+                .. (p.fake and ("  |cff6f7f9e" .. Core.T("teamFake") .. "|r") or ""))
         else
             Core.say(Core.T("teamNoAddon", m.name))
         end
@@ -763,7 +763,7 @@ local function InviteView()
     if multi and sess.state ~= "active" and not sess.meNo then
         local st = {}
         if #yesN > 0 then st[#st + 1] = "|cff9cc7a8" .. Core.T("teamYesList", NameList(yesN)) .. "|r" end
-        if #noN > 0 then st[#st + 1] = "|cff8c7f62" .. Core.T("teamNoList", NameList(noN)) .. "|r" end
+        if #noN > 0 then st[#st + 1] = "|cff6f7f9e" .. Core.T("teamNoList", NameList(noN)) .. "|r" end
         if #st > 0 then v.l2 = table.concat(st, "   ") end
     end
     return v
@@ -1332,7 +1332,7 @@ local function StepHints(s)
             if #names < #mates then k = (key == "teamHAcceptBoth") and "teamHAcceptWith" or "teamHTurninWith"
             elseif #mates > 1 then k = key .. "N" else k = key end
         end
-        out[#out + 1] = "|cffd6b866" .. Core.T("teamHLbl") .. "|r  " .. Core.T(k, NameList(names))
+        out[#out + 1] = "|cffe6c46b" .. Core.T("teamHLbl") .. "|r  " .. Core.T(k, NameList(names))
     end
     return table.concat(out, "\n")
 end
@@ -1352,7 +1352,7 @@ local function HelpBlock()
                 if not who[o] then who[o] = true end
                 local ok, r = pcall(Core.Rendue, id)
                 lines[#lines + 1] = QTitle(id) .. ((#mates > 1) and ("  |cff9cc7a8" .. o .. "|r") or "")
-                    .. "  |cff8c7f62" .. Core.T((ok and r) and "teamHelpDone" or "teamHelpNot") .. "|r"
+                    .. "  |cff6f7f9e" .. Core.T((ok and r) and "teamHelpDone" or "teamHelpNot") .. "|r"
             end
         end
     end

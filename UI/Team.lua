@@ -219,10 +219,10 @@ local function UpdateBanner()
     end
     ban.quit:SetLabel(Core.Upper(Core.T("teamQuit")))
     ban.quit:SetWidth(math.max(64, ((ban.quit.fs.GetStringWidth and ban.quit.fs:GetStringWidth()) or 40) + 14))
-    ban.name:SetText(Lbl(Core.T("teamBanner", info.name)) .. (info.plan and ("   |cff8c7f62" .. Lbl(Core.T("teamPlanPos", info.plan)) .. "|r") or ""))
+    ban.name:SetText(Lbl(Core.T("teamBanner", info.name)) .. (info.plan and ("   |cff6f7f9e" .. Lbl(Core.T("teamPlanPos", info.plan)) .. "|r") or ""))
     if info.dist and info.dist <= 40 then ban.dist:SetText("|cff9cc7a8" .. Core.T("teamNear") .. "|r")
     elseif info.dist then ban.dist:SetText(Core.T("dist", info.dist))
-    else ban.dist:SetText("|cff8c7f62" .. Core.T("teamFar") .. "|r") end
+    else ban.dist:SetText("|cff6f7f9e" .. Core.T("teamFar") .. "|r") end
     ban:Show()
 end
 
