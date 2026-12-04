@@ -3,6 +3,7 @@
 local _, ns = ...
 ns.ClassQuests = {
     WARRIOR = {
+        { 7, "Journey to Sentinel Hill", { 98021 }, 13 },
         { 10, "Bartleby the Drunk", { 1667 }, 10 },
         { 10, "Vorlus Vilehoof", { 1682 }, 10 },
         { 10, "Vorlus Vilehoof", { 1693 }, 10 },
@@ -16,16 +17,20 @@ ns.ClassQuests = {
         { 12, "The Tome of Divinity", { 1785, 1788, 1789, 1790 }, 13 },
         { 20, "The Tome of Valor", { 1806 }, 22 },
         { 22, "A Strange Artifact", { 78093 }, 30 },
+        { 28, "Sentiments of the Lost", { 88758 }, 33 },
         { 35, "Orders from the Grand Crusader", { 79946 }, 40 },
         { 35, "The Broken Hammer", { 79940 }, 40 },
         { 50, "Dispelling Evil", { 8418 }, 52 },
     },
     HUNTER = {
+        { 7, "Journey to Sentinel Hill", { 98021 }, 13 },
         { 10, "Taming the Beast", { 94007 }, 10 },
         { 10, "Training the Beast", { 6086, 6103, 94050, 94793 }, 10 },
+        { 28, "Sentiments of the Lost", { 88758 }, 33 },
         { 50, "The Hunter's Charm", { 8232 }, 52 },
     },
     ROGUE = {
+        { 7, "Journey to Sentinel Hill", { 98021 }, 13 },
         { 10, "Road to Salvation", { 2239 }, 10 },
         { 10, "Seek out SI: 7", { 2206 }, 10 },
         { 10, "The Apple Falls", { 2242 }, 10 },
@@ -50,6 +55,7 @@ ns.ClassQuests = {
         { 30, "Call of Air", { 96016 }, 40 },
     },
     MAGE = {
+        { 7, "Journey to Sentinel Hill", { 98021 }, 13 },
         { 10, "Speak with Belann", { 93797 }, 10 },
         { 15, "Investigate the Blue Recluse", { 1941 }, 15 },
         { 20, "Research Access", { 97286 }, 20 },
@@ -71,12 +77,12 @@ ns.ClassQuests = {
         { 50, "What Niby Commands", { 7603 }, 55 },
     },
     DRUID = {
+        { 7, "Journey to Sentinel Hill", { 98021 }, 13 },
         { 10, "Moonglade", { 6001 }, 10 },
         { 10, "The Great Ursera Spirit", { 94638 }, 10 },
         { 14, "Lessons Anew", { 6125 }, 14 },
         { 16, "A Lesson to Learn", { 5061 }, 16 },
         { 20, "The Great Cat Spirit", { 98397 }, 20 },
-        { 20, "The Great Windborne Cat Spirit", { 98404 }, 20 },
         { 50, "Bloodpetal Poison", { 9053 }, 52 },
     },
 }
