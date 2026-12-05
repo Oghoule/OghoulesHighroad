@@ -3,7 +3,7 @@
 ## Notes: Alliance leveling guide for WoW Forever: quests, routes, flights, dungeons. English / French.
 ## Notes-frFR: Guide de leveling Alliance pour WoW Forever : quetes, itineraires, vols, donjons. Francais / anglais.
 ## Author: Oghoule
-## Version: 1.62
+## Version: 1.63
 ## IconTexture: Interface\AddOns\OghoulesHighroad\Media\Highroad64
 ## Category: Quests
 ## X-License: GPL-3.0

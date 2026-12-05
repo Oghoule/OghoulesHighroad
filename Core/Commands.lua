@@ -204,6 +204,21 @@ SlashCmdList["HIGHROAD"] = function(msg)
         Core.say(Core.T("dgxPos", Est.MAPNAME[pm] or tostring(pm), px and string.format("%.1f, %.1f", px, py) or "?"))
         local spec = Est.MySpec and Est.MySpec()
         Core.say(Core.T("dgxSpec", tostring(spec or "?"), math.floor((Est.KillTime()) + 0.5)))
+        -- v1.62 : etapes « Donjon » a venir et leur etat (bouton « Prochain donjon »)
+        if State.steps then
+            local parts = {}
+            for j = (State.current or 1) + 1, #State.steps do
+                local s = State.steps[j]
+                if s.t == "dungeon" and s.dg then
+                    local st = not Core.Applies(s) and "x" or tostring(State.doneCache[j] or "-")
+                    local dq = Core.DungeonStepQuests(s.dg)
+                    local n = 0
+                    for _, q in ipairs(dq or {}) do if Core.logById[q] ~= nil then n = n + 1 end end
+                    parts[#parts + 1] = s.dg .. "@" .. j .. "=" .. st .. "(" .. n .. "/" .. #(dq or {}) .. ")"
+                end
+            end
+            Core.say(Core.T("dgxNextDg", Core.Parcours(), #parts > 0 and table.concat(parts, " ") or "-"))
+        end
         Core.say("|cff6f7f9e" .. Core.T("dgxMore") .. "|r")
     elseif cmd == "diag" then
         -- version complete (/highroad diag plus) : API du jeu, talents, donnees
@@ -350,6 +365,8 @@ end
 -- Premier lancement : courte presentation
 -- Quoi de neuf : les nouveautes depuis la derniere version que tu as vue (une fois par compte)
 local NEWS = {
+    { v = "1.63", fr = "Quêtes de classe et de métier proposées : la fenêtre dit de quoi parle la chaîne, pourquoi la faire, les sorts appris et les récompenses (survole un objet pour ses stats, Maj-clic : lien, Ctrl-clic : cabine d'essayage). Parcours Avant-garde : bouton « Prochain donjon » dans Options > Donjons (étape, étapes restantes, quêtes du donjon en main et à prendre) ; un donjon n'est plus sauté tant que tu as ses quêtes dans ton journal. Trajets à pied : tout droit vers l'objectif quand il est tout près.",
+      en = "Offered class and profession quests: the window now tells what the chain is about, why to do it, the spells you learn and its rewards (hover an item for its stats, Shift-click: link, Ctrl-click: dressing room). Vanguard route: \"Next dungeon\" button in Options > Dungeons (step, steps left, dungeon quests in hand and still to pick up); a dungeon is no longer skipped while its quests are in your log. Walking routes: straight to the objective when it is very close." },
     { v = "1.62", fr = "Bleu Alliance partout : le losange « Tu y es » de la flèche, l'icône de l'objectif sur la minicarte et les cases cochées étaient encore rouges. Montée de niveau : la touche de peinture derrière le titre est maintenant bleue (avant : couleur de ta classe, assombrie). Trajets à pied : les passages notés pendant un vol ou au bord d'une carte ne servent plus de faux raccourcis à travers le continent (le vol conseillé pouvait disparaître).",
       en = "Alliance blue everywhere: the arrow's \"You're here\" diamond, the objective icon on the minimap and the checked boxes were still red. Level up: the paint stroke behind the title is now blue (before: your class color, darkened). Walking routes: passages noted during a flight or at the edge of a map no longer act as fake shortcuts across the continent (the suggested flight could disappear)." },
     { v = "1.60", fr = "Couleurs : les textes du guide (chat, fiche de l'étape, aide, listes) sont maintenant en or et gris-bleu ; il restait du beige de la Horde un peu partout. Skyborne : sur Zephras Isle, la flèche montre le navire du ciel pour Dalaran (The Magical City of Dalaran). Quêtes facultatives : une quête plus loin qui demande un niveau que tu n'as pas encore ne fait plus disparaître les étapes facultatives juste avant elle (ex. Burning Steppes : Dragonkin Menace). Une quête rendue « en passant » ou une remise facultative déjà faite ne fait plus sauter le guide loin devant.",
