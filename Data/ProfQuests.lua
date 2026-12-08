@@ -18,9 +18,9 @@ ns.ProfQuests = {
     { s = 164, m = 210, r = 40, l = 50, q = 3321, d = 1 }, -- Did You Lose This?
     { s = 164, m = 200, r = 40, l = 40, q = 5283, x = 1 }, -- The Art of the Armorsmith
     { s = 164, m = 200, r = 40, l = 40, q = 5284, x = 1 }, -- The Way of the Weaponsmith
-    { s = 164, m = 250, r = 50, l = 60, q = 5305, d = 1 }, -- Sweet Serenity
-    { s = 164, m = 250, r = 50, l = 60, q = 5306, d = 1 }, -- Snakestone of the Shadow Huntress
-    { s = 164, m = 250, r = 50, l = 60, q = 5307, d = 1 }, -- Corruption
+    { s = 164, m = 250, r = 50, l = 60, q = 5305, x = 1, d = 1 }, -- Sweet Serenity
+    { s = 164, m = 250, r = 50, l = 60, q = 5306, x = 1, d = 1 }, -- Snakestone of the Shadow Huntress
+    { s = 164, m = 250, r = 50, l = 60, q = 5307, x = 1, d = 1 }, -- Corruption
     { s = 164, m = 270, r = 55, l = 60, q = 5103 }, -- Hot Fiery Death
     { s = 164, m = 270, r = 55, l = 60, q = 5127, d = 1 }, -- The Demon Forge
     { s = 165, m = 1, r = 4, l = 6, q = 96031 }, -- Camping 101: Leatherworking
@@ -65,6 +65,7 @@ ns.ProfQuests = {
     { s = 202, m = 1, r = 4, l = 6, q = 96058 }, -- Camping 101: Engineering
     { s = 202, m = 1, r = 4, l = 6, q = 97918 }, -- Camping 101: Engineering
     { s = 202, m = 1, r = 4, l = 6, q = 97941 }, -- Camping 101: Engineering
+    { s = 202, m = 1, r = 4, l = 6, q = 98285 }, -- Camping 101: Engineering
     { s = 202, m = 1, r = 8, l = 15, q = 92911 }, -- Harvesting the Harvesters
     { s = 202, m = 200, r = 30, l = 47, q = 3639, x = 1 }, -- Show Your Work
     { s = 202, m = 200, r = 30, l = 47, q = 3641, x = 1 }, -- Show Your Work
@@ -113,4 +114,5 @@ ns.ProfQuestInfo = {
     [97969] = { s = { "Une nouveauté de Forever : après « The Great Outdoors » (le feu de camp et son bonus de repos), un maître de travail du cuir de ta région t'apprend à fabriquer un objet de camping.", "A Forever addition: after \"The Great Outdoors\" (the campfire and its rest bonus), a Leatherworking trainer near you teaches you to craft a camping item." }, w = { "Tu apprends une recette d'objet de camping propre à la travail du cuir, pour profiter du repos en pleine nature. Courte et proche de ta zone de départ.", "You learn a camping item recipe specific to Leatherworking, to rest out in the wild. Short and close to your starting area." } },
     [97970] = { s = { "Une nouveauté de Forever : après « The Great Outdoors » (le feu de camp et son bonus de repos), un maître de minage de ta région t'apprend à fabriquer un objet de camping.", "A Forever addition: after \"The Great Outdoors\" (the campfire and its rest bonus), a Mining trainer near you teaches you to craft a camping item." }, w = { "Tu apprends une recette d'objet de camping propre à la minage, pour profiter du repos en pleine nature. Courte et proche de ta zone de départ.", "You learn a camping item recipe specific to Mining, to rest out in the wild. Short and close to your starting area." } },
     [97971] = { s = { "Une nouveauté de Forever : après « The Great Outdoors » (le feu de camp et son bonus de repos), un maître de dépeçage de ta région t'apprend à fabriquer un objet de camping.", "A Forever addition: after \"The Great Outdoors\" (the campfire and its rest bonus), a Skinning trainer near you teaches you to craft a camping item." }, w = { "Tu apprends une recette d'objet de camping propre à la dépeçage, pour profiter du repos en pleine nature. Courte et proche de ta zone de départ.", "You learn a camping item recipe specific to Skinning, to rest out in the wild. Short and close to your starting area." } },
+    [98285] = { s = { "Une nouveauté de Forever : après « The Great Outdoors » (le feu de camp et son bonus de repos), un maître de ingénierie de ta région t'apprend à fabriquer un objet de camping.", "A Forever addition: after \"The Great Outdoors\" (the campfire and its rest bonus), a Engineering trainer near you teaches you to craft a camping item." }, w = { "Tu apprends une recette d'objet de camping propre à la ingénierie, pour profiter du repos en pleine nature. Courte et proche de ta zone de départ.", "You learn a camping item recipe specific to Engineering, to rest out in the wild. Short and close to your starting area." } },
 }

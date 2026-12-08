@@ -3,7 +3,6 @@
 local _, ns = ...
 ns.ClassQuests = {
     WARRIOR = {
-        { 7, "Journey to Sentinel Hill", { 98021 }, 13 },
         { 10, "Bartleby the Drunk", { 1667 }, 10 },
         { 10, "Vorlus Vilehoof", { 1682 }, 10 },
         { 10, "Vorlus Vilehoof", { 1693 }, 10 },
@@ -18,19 +17,19 @@ ns.ClassQuests = {
         { 20, "The Tome of Valor", { 1806 }, 22 },
         { 22, "A Strange Artifact", { 78093 }, 30 },
         { 28, "Sentiments of the Lost", { 88758 }, 33 },
-        { 35, "Orders from the Grand Crusader", { 79946 }, 40 },
+        { 35, "Orders from the Grand Crusader", { 81765 }, 50 },
         { 35, "The Broken Hammer", { 79940 }, 40 },
+        { 45, "The Bloody Missive", { 96476 }, 53 },
+        { 45, "The Ritual", { 82135 }, 53 },
         { 50, "Dispelling Evil", { 8418 }, 52 },
     },
     HUNTER = {
-        { 7, "Journey to Sentinel Hill", { 98021 }, 13 },
         { 10, "Taming the Beast", { 94007 }, 10 },
         { 10, "Training the Beast", { 6086, 6103, 94050, 94793 }, 10 },
         { 28, "Sentiments of the Lost", { 88758 }, 33 },
         { 50, "The Hunter's Charm", { 8232 }, 52 },
     },
     ROGUE = {
-        { 7, "Journey to Sentinel Hill", { 98021 }, 13 },
         { 10, "Road to Salvation", { 2239 }, 10 },
         { 10, "Seek out SI: 7", { 2206 }, 10 },
         { 10, "The Apple Falls", { 2242 }, 10 },
@@ -40,12 +39,12 @@ ns.ClassQuests = {
         { 24, "The Manor, Ravenholdt", { 96779 }, 24 },
         { 24, "The Manor, Ravenholdt", { 96782 }, 36 },
         { 24, "The Manor, Ravenholdt", { 96786 }, 36 },
-        { 45, "Fool Me Twice", { 80411 }, 50 },
+        { 45, "Fool Me Twice", { 80455 }, 50 },
         { 50, "Sealed Azure Bag", { 8236 }, 52 },
     },
     PRIEST = {
         { 10, "Returning Home", { 5627 }, 10 },
-        { 50, "Cenarion Aid", { 8257 }, 52 },
+        { 50, "Of Coursers We Know", { 8257 }, 52 },
     },
     SHAMAN = {
         { 10, "Call of Fire", { 94468 }, 14 },
@@ -55,7 +54,6 @@ ns.ClassQuests = {
         { 30, "Call of Air", { 96016 }, 40 },
     },
     MAGE = {
-        { 7, "Journey to Sentinel Hill", { 98021 }, 13 },
         { 10, "Speak with Belann", { 93797 }, 10 },
         { 15, "Investigate the Blue Recluse", { 1941 }, 15 },
         { 20, "Research Access", { 97286 }, 20 },
@@ -77,7 +75,6 @@ ns.ClassQuests = {
         { 50, "What Niby Commands", { 7603 }, 55 },
     },
     DRUID = {
-        { 7, "Journey to Sentinel Hill", { 98021 }, 13 },
         { 10, "Moonglade", { 6001 }, 10 },
         { 10, "The Great Ursera Spirit", { 94638 }, 10 },
         { 14, "Lessons Anew", { 6125 }, 14 },
@@ -107,7 +104,6 @@ ns.ClassQuestInfo = {
     [8425] = { s = { "L'esprit d'un ancien héros guerrier de la Horde, dans les Blasted Lands, te demande d'affronter les trolls Shadowsworn, puis les gardiens trolls du Temple englouti (Sunken Temple).", "The spirit of a former Horde warrior hero, in the Blasted Lands, asks you to fight the Shadowsworn trolls, then the troll guardians of the Sunken Temple." }, w = { "Belle récompense au choix vers le niveau 50 : Diamond Flask, Razorsteel Shoulders ou Fury Visor. Demande le donjon Sunken Temple.", "Nice reward of your choice around level 50: Diamond Flask, Razorsteel Shoulders or Fury Visor. Requires the Sunken Temple dungeon." }, r = { { 20130, 20517, 20521 } } },
     [9053] = { s = { "Torwa Pathfinder, à Un'Goro, te fait préparer un poison et le tester sur un diablosaure, puis récupérer une liane putride au fond du Temple englouti (Sunken Temple).", "Torwa Pathfinder, in Un'Goro, has you brew a poison and test it on a devilsaur, then fetch a putrid vine from the bottom of the Sunken Temple." }, w = { "Récompense au choix vers le niveau 50 : Forest's Embrace, Grizzled Pelt ou Moonshadow Stave. Demande le donjon Sunken Temple.", "Reward of your choice around level 50: Forest's Embrace, Grizzled Pelt or Moonshadow Stave. Requires the Sunken Temple dungeon." }, r = { { 22272, 22274, 22458 } } },
     [78699] = { s = { "Un mystérieux commanditaire te laisse des notes : vole la corne de Xelthos dans Shadowfang Keep, puis l'œil de Bhossca.", "A mysterious employer leaves you notes: steal the Horn of Xelthos in Shadowfang Keep, then the Eye of Bhossca." }, w = { "Importante : deux runes de voleur (nouvelles capacités), Rune of Deadly Brew et Rune of Shadowstep, plus un anneau et une épée.", "Important: two rogue runes (new abilities), Rune of Deadly Brew and Rune of Shadowstep, plus a ring and a sword." }, r = { 277210, 203994, 277246, 210979 } },
-    [80411] = { s = { "Le « C » avec qui tu traites est Caius Blackwood, un mage du Syndicat. Prends-lui de vitesse le Talisman of Kazdor, dans Zul'Farrak.", "The \"C\" you've been dealing with is Caius Blackwood, a Syndicate mage. Beat him to the Talisman of Kazdor, inside Zul'Farrak." }, w = { "La fin de l'histoire de Caius. Demande le donjon Zul'Farrak.", "The end of Caius's story. Requires the Zul'Farrak dungeon." } },
     [94007] = { s = { "Va voir Quel'ana Quickgale au port de Valanaar pour commencer à apprivoiser ton premier compagnon.", "Go see Quel'ana Quickgale at the port of Valanaar to start taming your first companion." }, w = { "Indispensable : c'est le début de la chaîne qui t'apprend à apprivoiser un familier.", "Essential: it starts the chain that teaches you to tame a pet." } },
     [94050] = { s = { "Apprivoise trois bêtes de ta région de départ avec la baguette d'apprivoisement, puis va voir le maître chasseur qui t'apprend à dresser ton familier.", "Tame three beasts of your starting area with the taming rod, then see the master hunter who teaches you to train your pet." }, w = { "Indispensable : tu apprends Apprivoiser une bête (Tame Beast) et Dressage (Beast Training). Sans elle, pas de familier.", "Essential: you learn Tame Beast and Beast Training. Without it, no pet." }, sp = { 1515, 5149 } },
     [94638] = { s = { "Va voir Urs'endris près des chutes au nord-est de Valanaar, puis vaincs Ur'endra dans les Shen'dar Highlands.", "See Urs'endris near the falls northeast of Valanaar, then defeat Ur'endra in the Shen'dar Highlands." }, w = { "Indispensable : la quête de la forme d'ours de ta région de départ.", "Essential: your starting area's bear form quest." } },

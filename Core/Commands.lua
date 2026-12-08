@@ -312,7 +312,11 @@ SlashCmdList["HIGHROAD"] = function(msg)
         local k = Flow.AutoPick()
         if k then Flow.SetGuide(k) end
         Core.say(Core.T("resetDone"))
+    elseif (cmd == "aide" or cmd == "help") and arg and (arg:lower() == "plus" or arg:lower() == "more") then
+        -- v1.65 : liste complete (depannage, diag, perf, passage...)
+        Core.say(Core.T("cmdsMore"))
     else
+        -- v1.65 : aide courte (commandes de joueur) ; le reste : /highroad aide plus
         Core.say(Core.T("cmds"))
     end
 end
@@ -365,6 +369,8 @@ end
 -- Premier lancement : courte presentation
 -- Quoi de neuf : les nouveautes depuis la derniere version que tu as vue (une fois par compte)
 local NEWS = {
+    { v = "1.65", fr = "Duskwood : Eight-Legged Menaces se rend maintenant à Watcher Dodds en rentrant de Raven Hill (avant, elle restait dans ton journal).",
+      en = "Duskwood: Eight-Legged Menaces is now turned in to Watcher Dodds on the way back from Raven Hill (before, it stayed in your quest log)." },
     { v = "1.64", fr = "Quêtes sautées sans raison : quand le guide fait rendre plusieurs quêtes d'un coup et que tu en as rendu une en avance, il ne croit plus que tu as dépassé cette étape. Avant, toutes les quêtes à prendre d'ici là étaient sautées.",
       en = "Quests skipped for no reason: when the guide has you turn in several quests at once and you turned one in early, it no longer thinks you have passed that step. Before, every quest to pick up until then was skipped." },
     { v = "1.63", fr = "Quêtes de classe et de métier proposées : la fenêtre dit de quoi parle la chaîne, pourquoi la faire, les sorts appris et les récompenses (survole un objet pour ses stats, Maj-clic : lien, Ctrl-clic : cabine d'essayage). Parcours Avant-garde : bouton « Prochain donjon » dans Options > Donjons (étape, étapes restantes, quêtes du donjon en main et à prendre) ; un donjon n'est plus sauté tant que tu as ses quêtes dans ton journal. Trajets à pied : tout droit vers l'objectif quand il est tout près.",
